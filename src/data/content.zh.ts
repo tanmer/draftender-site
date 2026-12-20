@@ -44,6 +44,11 @@ export const contentZh: SiteContent = {
       description:
         "Draftender 官网隐私政策与使用条款：我们收集什么、信息用途、保留期 12 个月、不共享不出售、查阅删除权与联系方式。",
     },
+    "style-tile": {
+      title: "Draftender 品牌视觉与界面规范 — Style Tile",
+      description:
+        "Draftender 品牌视觉与界面规范 Style Tile：碳黑、纸白与安全琥珀黄的色板来源，字体层级，按钮与状态控件，表面与间距，Lucide 2px 图标规范，以及七阶段登记表与文件流样例。",
+    },
   },
   nav: [
     { label: "首页", key: "home" },
@@ -75,6 +80,7 @@ export const contentZh: SiteContent = {
         links: [
           { label: "常见问题", key: "faq" },
           { label: "关于我们", key: "about" },
+          { label: "品牌视觉规范", key: "style-tile" },
           { label: "llms.txt（机器可读）", href: "/llms.txt" },
         ],
       },

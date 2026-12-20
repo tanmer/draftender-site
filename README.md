@@ -49,7 +49,7 @@ Draftender 面向需要响应招标文件（含招标、RFP、标书与投标方
 
 ## 官网可以看什么
 
-官网是一个中英双语静态站点，中文与英文各 7 个页面：首页、产品介绍、术语表、常见问题、关于、联系我们、法律与隐私；中文默认位于 `/`，英文镜像位于 `/en/`。
+官网是一个中英双语静态站点，中文与英文各 8 个页面：首页、产品介绍、术语表、常见问题、关于、联系我们、法律与隐私，以及品牌视觉规范；中文默认位于 `/`，英文镜像位于 `/en/`。
 
 - [产品介绍](https://draftender.com/product/)：七阶段人机协同、适用角色与产品边界
 - [术语表](https://draftender.com/glossary/)：招标、要求清单、响应大纲、内容块、来源等 15 条术语
@@ -57,6 +57,7 @@ Draftender 面向需要响应招标文件（含招标、RFP、标书与投标方
 - [关于](https://draftender.com/about/)：名字由来、产品原则与运营主体
 - [联系我们](https://draftender.com/contact/)：邮箱、企业微信与联系电话
 - [法律与隐私](https://draftender.com/legal/)：隐私政策与使用条款
+- [品牌视觉规范](https://draftender.com/style-tile/)：色板、字体层级、按钮与控件、Lucide 图标规范，以及登记表与文件流样例
 
 官网还提供机器可读入口：[llms.txt](https://draftender.com/llms.txt) · [英文版 llms.txt](https://draftender.com/en/llms.txt) · [index.md](https://draftender.com/index.md) · [robots.txt](https://draftender.com/robots.txt) · [sitemap.xml](https://draftender.com/sitemap.xml)
 

@@ -1,0 +1,377 @@
+---
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import StageRegister from "../StageRegister.astro";
+import { site, pathFor } from "../../data/site";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { styleTileCopy } from "../../data/style-tile";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const copy = styleTileCopy[lang];
+const sheetCopy = sheet[lang];
+const meta = sheetCopy.pageMeta["style-tile"];
+const productHref = pathFor(lang, "product");
+const legalPrivacyHref = `${pathFor(lang, "legal")}#privacy`;
+
+const iconPaths: Record<string, string> = {
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11M3 14h18"/>',
+  check: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  risk: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>',
+  source: '<path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/>',
+  draft: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  assess: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  mail: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={copy.hero.kicker}
+  title={copy.hero.title}
+  lead={copy.hero.lead}
+  statusLine={content.brand.statusLine}
+>
+  <SpecTable slot="aside" table={copy.summary} />
+</SheetHero>
+
+<section class="section" id="direction">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.direction.kicker}</span>
+        <h2>{copy.direction.title}</h2>
+      </div>
+      <p class="intro">{copy.direction.intro}</p>
+    </div>
+    <div class="style-two-col">
+      {
+        copy.direction.cards.map((card) => (
+          <article class="style-box">
+            <h3>{card.title}</h3>
+            <ul class="style-bullet-list">
+              {card.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <div class="style-spec-strip">
+      {
+        copy.direction.strip.map((item) => (
+          <div>
+            <span>{item.label}</span>
+            <strong>{item.value}</strong>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" id="palette">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.palette.kicker}</span>
+        <h2>{copy.palette.title}</h2>
+      </div>
+      <p class="intro">{copy.palette.intro}</p>
+    </div>
+    <div class="style-swatch-grid">
+      {
+        copy.palette.swatches.map((swatch) => (
+          <div class="style-swatch">
+            <div class="style-swatch-chip" style={`background:${swatch.color}`}>
+              <b>{swatch.tag}</b>
+            </div>
+            <div class="style-swatch-body">
+              <strong>{swatch.name}</strong>
+              <code>{swatch.token}</code>
+              <p>{swatch.desc}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="style-status-grid">
+      {
+        copy.palette.statuses.map((item) => (
+          <div class="style-status-demo">
+            <i style={`background:${item.color}`}></i>
+            <span>
+              <strong>{item.label}</strong> · {item.token}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" id="typography">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.typography.kicker}</span>
+        <h2>{copy.typography.title}</h2>
+      </div>
+      <p class="intro">{copy.typography.intro}</p>
+    </div>
+    <div class="style-type-layout">
+      <div class="style-stack-list">
+        {
+          copy.typography.stacks.map((stack) => (
+            <div class="style-stack">
+              <b>{stack.label}</b>
+              <p>{stack.value}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="style-type-spec">
+        {
+          copy.typography.rows.map((row) => (
+            <div class="style-type-row">
+              <div class="style-type-label">{row.label}</div>
+              <div class={row.className}>{row.sample}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="controls">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.controls.kicker}</span>
+        <h2>{copy.controls.title}</h2>
+      </div>
+      <p class="intro">{copy.controls.intro}</p>
+    </div>
+    <div class="style-controls-grid">
+      <div class="style-box style-control-box">
+        <h3 class="style-box-kicker">{copy.controls.buttonsTitle}</h3>
+        <div class="style-row">
+          <a class="btn-b-primary" href={`mailto:${site.contact.email}`}>{copy.controls.primaryLabel} →</a>
+          <a class="btn-b-secondary" href={productHref}>{copy.controls.secondaryLabel}</a>
+          <span class="status-b"><i></i>{copy.controls.statusLine}</span>
+        </div>
+        <div class="style-row">
+          <a class="style-link" href={legalPrivacyHref}>{copy.controls.linkLabel}</a>
+          <a class="style-link" href={`mailto:${site.contact.email}`}>{copy.controls.emailLabel}</a>
+        </div>
+        <div class="style-row">
+          <span class="style-tag style-tag--amber">{copy.controls.tags[0]}</span>
+          <span class="style-tag style-tag--solid">{copy.controls.tags[1]}</span>
+          <span class="style-tag">{copy.controls.tags[2]}</span>
+          {
+            copy.controls.statuses.map((status) => (
+              <span class={`style-st ${status.tone}`}>{status.label}</span>
+            ))
+          }
+        </div>
+        <p class="style-note">{copy.controls.note}</p>
+      </div>
+      <div class="style-box style-control-box">
+        <h3 class="style-box-kicker">{copy.controls.fieldsTitle}</h3>
+        <div class="style-field">
+          <label for="style-tile-search">{copy.controls.fieldLabel}</label>
+          <input
+            class="style-input"
+            id="style-tile-search"
+            type="text"
+            placeholder={copy.controls.fieldPlaceholder}
+          />
+        </div>
+        <div class="style-field">
+          <label for="style-tile-focus">{copy.controls.focusLabel}</label>
+          <input
+            class="style-input is-focus"
+            id="style-tile-focus"
+            type="text"
+            value={copy.controls.focusValue}
+          />
+        </div>
+        <div class="style-field">
+          <label for="style-tile-select">{copy.controls.selectLabel}</label>
+          <select class="style-input" id="style-tile-select">
+            {copy.controls.selectOptions.map((option) => <option>{option}</option>)}
+          </select>
+        </div>
+        <div class="style-row style-checks">
+          <span class="style-check"><i></i>{copy.controls.checkLabel}</span>
+          <span class="style-check is-disabled"><i></i>{copy.controls.checkDisabledLabel}</span>
+        </div>
+        <p class="style-note">{copy.controls.fieldsNote}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="surfaces">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.surfaces.kicker}</span>
+        <h2>{copy.surfaces.title}</h2>
+      </div>
+      <p class="intro">{copy.surfaces.intro}</p>
+    </div>
+    <div class="style-two-col">
+      <div class="style-box">
+        <h3>{copy.surfaces.spacingTitle}</h3>
+        <div class="style-scale-row">
+          {
+            copy.surfaces.spacingScale.map((item) => (
+              <div style={`width:${item.width}px;height:${item.height}px`}>{item.value}</div>
+            ))
+          }
+        </div>
+        <dl class="style-kv">
+          {
+            copy.surfaces.spacingDefs.map((item) => (
+              <div class="style-kv-row">
+                <dt>{item.term}</dt>
+                <dd>{item.desc}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="style-box">
+        <h3>{copy.surfaces.iconsTitle}</h3>
+        <p>{copy.surfaces.iconsBody}</p>
+        <div class="style-icon-grid">
+          {
+            copy.surfaces.iconCells.map((name) => (
+              <div class="style-icon-cell">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={iconPaths[name] ?? iconPaths.doc}
+                />
+                <span>{name}</span>
+              </div>
+            ))
+          }
+        </div>
+        <p class="style-note">{copy.surfaces.iconsNote}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="samples">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.samples.kicker}</span>
+        <h2>{copy.samples.title}</h2>
+      </div>
+      <p class="intro">{copy.samples.intro}</p>
+    </div>
+    <div class="style-two-col style-samples-grid">
+      <article class="style-sample-box">
+        <div class="style-sample-head">
+          <span>{copy.samples.requirement.headLeft}</span>
+          <span>{copy.samples.requirement.headRight}</span>
+        </div>
+        <div class="style-sample-body">
+          <table class="style-req-table">
+            <thead>
+              <tr>
+                {copy.samples.requirement.columns.map((column) => <th>{column}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                copy.samples.requirement.rows.map((row) => (
+                  <tr class:list={[row.hot && "is-hot"]}>
+                    <td>{row.id}</td>
+                    <td>{row.summary}</td>
+                    <td>
+                      <span class={`style-st ${row.tone}`}>{row.status}</span>
+                    </td>
+                    <td>{row.source}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div class="style-meta">
+            {
+              copy.samples.requirement.meta.map((item) => (
+                <span class:list={[item.tone && `is-${item.tone}`]}>{item.label}</span>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+      <article class="style-sample-box">
+        <div class="style-sample-head">
+          <span>{copy.samples.block.headLeft}</span>
+          <span>{copy.samples.block.headRight}</span>
+        </div>
+        <div class="style-sample-body">
+          <h4>{copy.samples.block.heading}</h4>
+          <p>{copy.samples.block.body}</p>
+          <div class="style-meta">
+            {
+              copy.samples.block.meta.map((item) => (
+                <span class:list={[item.tone && `is-${item.tone}`]}>{item.label}</span>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="register">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{copy.register.kicker}</span>
+        <h2>{copy.register.title}</h2>
+      </div>
+      <p class="intro">{copy.register.intro}</p>
+    </div>
+    <div class="style-sample-board">
+      <StageRegister lang={lang} />
+      <div class="style-fileflow-wrap">
+        <div class="fileflow" aria-label={lang === "zh" ? "真实工作对象流转示意" : "Work-object file flow sample"}>
+          {
+            sheetCopy.fileflow.map((cell) => (
+              <div class="flow-cell">
+                <div class="fnum">
+                  <span>{cell.num}</span>
+                  <span>{cell.tag}</span>
+                </div>
+                <strong>{cell.title}</strong>
+                <p>{cell.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

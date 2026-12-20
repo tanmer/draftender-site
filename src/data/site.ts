@@ -1,5 +1,5 @@
 export type Lang = "zh" | "en";
-export type PageKey = "home" | "product" | "glossary" | "faq" | "about" | "contact" | "legal";
+export type PageKey = "home" | "product" | "glossary" | "faq" | "about" | "contact" | "legal" | "style-tile";
 
 export const site = {
   name: "Draftender",
@@ -20,9 +20,10 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   about: { zh: "about/", en: "en/about/" },
   contact: { zh: "contact/", en: "en/contact/" },
   legal: { zh: "legal/", en: "en/legal/" },
+  "style-tile": { zh: "style-tile/", en: "en/style-tile/" },
 };
 
-export const pageKeys: PageKey[] = ["home", "product", "glossary", "faq", "about", "contact", "legal"];
+export const pageKeys: PageKey[] = ["home", "product", "glossary", "faq", "about", "contact", "legal", "style-tile"];
 
 export function pathFor(lang: Lang, key: PageKey): string {
   const rel = routes[key][lang];

@@ -107,6 +107,7 @@ const zh: SheetCopy = {
     about: { form: "FORM 04 · ABOUT", cells: ["私有化部署 · 名字由来", "draft + tender 共用字母 t"] },
     contact: { form: "FORM 05 · CONTACT", cells: ["购买 / 报价 / 开通", "邮箱主渠道"] },
     legal: { form: "FORM 06 · LEGAL", cells: ["隐私政策 + 使用条款", "最近更新 2026-12-20"] },
+    "style-tile": { form: "FORM 07 · STYLE TILE", cells: ["品牌视觉与界面规范", "色彩 / 字体 / 控件 / 图标"] },
   },
   aside: {
     product: {
@@ -252,6 +253,7 @@ const en: SheetCopy = {
     about: { form: "FORM 04 · ABOUT", cells: ["On-premise · Name origin", "draft + tender, sharing one t"] },
     contact: { form: "FORM 05 · CONTACT", cells: ["Purchase / quotes / getting started", "Email is primary"] },
     legal: { form: "FORM 06 · LEGAL", cells: ["Privacy Policy + Terms of Use", "Last updated 2026-12-20"] },
+    "style-tile": { form: "FORM 07 · STYLE TILE", cells: ["Brand & UI guidelines", "Color / type / controls / icons"] },
   },
   aside: {
     product: {

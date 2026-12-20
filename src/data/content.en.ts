@@ -44,6 +44,11 @@ export const contentEn: SiteContent = {
       description:
         "Draftender website Privacy Policy and Terms of Use: what we collect, how we use it, a 12-month retention period, no sharing or selling, access and deletion rights, and contact details.",
     },
+    "style-tile": {
+      title: "Draftender Style Tile — Brand & Interface Guidelines",
+      description:
+        "Draftender Brand & UI Style Tile: carbon black, paper white, and signal amber palette origins, typography hierarchy, buttons and status controls, surfaces and spacing, Lucide 2px icon guidelines, and examples of the seven-stage register and file flow.",
+    },
   },
   nav: [
     { label: "Home", key: "home" },
@@ -75,6 +80,7 @@ export const contentEn: SiteContent = {
         links: [
           { label: "FAQ", key: "faq" },
           { label: "About", key: "about" },
+          { label: "Brand & UI Style Tile", key: "style-tile" },
           { label: "llms.txt (machine-readable)", href: "/en/llms.txt" },
         ],
       },

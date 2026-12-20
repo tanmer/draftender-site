@@ -49,7 +49,7 @@ The workflow follows five actions — **read → assess → draft → review →
 
 ## What you can explore on the official website
 
-The official site is a bilingual static website with seven pages in Chinese and seven matching English pages: Home, Product, Glossary, FAQ, About, Contact, and Legal. Chinese is the default at `/`; English mirrors every page under `/en/`.
+The official site is a bilingual static website with eight pages in Chinese and eight matching English pages: Home, Product, Glossary, FAQ, About, Contact, Legal, and Brand & UI Style Tile. Chinese is the default at `/`; English mirrors every page under `/en/`.
 
 - [Product](https://draftender.com/en/product/): the seven-stage human-in-the-loop workflow, roles, and product boundaries
 - [Glossary](https://draftender.com/en/glossary/): 15 terms covering tender, requirement list, response outline, content blocks, sources, and more
@@ -57,6 +57,7 @@ The official site is a bilingual static website with seven pages in Chinese and 
 - [About](https://draftender.com/en/about/): name origin, product principles, and operator details
 - [Contact](https://draftender.com/en/contact/): email, WeChat Work, and phone
 - [Legal](https://draftender.com/en/legal/): Privacy Policy and Terms of Use
+- [Brand & UI Style Tile](https://draftender.com/en/style-tile/): palette, typography, buttons and controls, Lucide icon guidelines, and register and file-flow samples
 
 Official site resources: [llms.txt](https://draftender.com/en/llms.txt) · [Chinese llms.txt](https://draftender.com/llms.txt) · [index.md](https://draftender.com/en/index.md) · [robots.txt](https://draftender.com/robots.txt) · [sitemap.xml](https://draftender.com/sitemap.xml)
 
