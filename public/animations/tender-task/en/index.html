@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draftender Tender Task · Turning a 144-page tender into checkable tasks</title>
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<style>
+
+:root { color-scheme: light; }
+
+html, body { margin: 0; padding: 0; width: 100%; box-sizing: border-box; background: #f3f4f4; }
+body { padding: 24px 16px 40px; overflow-x: hidden; }
+html.embed body { padding: 0; background: #fff; }
+#figure-host { width: 100%; max-width: 980px; margin: 0 auto; container-type: inline-size; container-name: mxc; }
+html.embed #figure-host { max-width: none; }
+@media (max-width: 640px) {
+  html:not(.embed) body { padding: 0; }
+}
+
+.mx {
+  --black: #111213; --white: #ffffff; --form-grey: #e8eaeb; --form-base: #f3f4f4;
+  --steel: #cfd4d7; --graphite: #3d4348; --muted: #5f676d;
+  --amber: #ffc400; --amber-soft: #fff1b8;
+  --ok: #1d6b45; --ok-soft: #dcefe3; --warn: #8a5600; --warn-soft: #f8e9c6;
+  --err: #c3261e; --err-soft: #f7dfdc; --info: #1b4e9b; --info-soft: #e1e9f5;
+  --display: "Helvetica Neue", "Arial", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  position: relative; box-sizing: border-box; width: 100%;
+  background: var(--white); color: var(--black);
+  border: 2px solid var(--black); border-radius: 0; overflow: hidden;
+  font-family: var(--ui); font-size: 13.5px; line-height: 1.55; text-align: left;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.mx *, .mx *::before, .mx *::after { box-sizing: border-box; }
+.mx svg { display: block; overflow: visible; }
+.mx svg text { font-family: inherit; fill: var(--black); }
+
+
+.mx-mast { background: var(--black); color: #fff; display: flex; align-items: center; gap: 9px; padding: 7px 14px; font-family: var(--mono); font-size: 10px; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; }
+.mx-mast .sq { width: 11px; height: 11px; background: var(--amber); flex: none; }
+.mx-mast b { font-weight: 600; }
+.mx-mast .r { margin-left: auto; color: #b9bfc4; font-weight: 400; letter-spacing: .05em; white-space: nowrap; }
+
+
+.mx-head { position: relative; padding: 16px 58px 12px 18px; border-bottom: 2px solid var(--black); }
+.mx-k { font-family: var(--mono); font-size: 9.5px; font-weight: 600; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.mx-title { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.16; letter-spacing: -.04em; color: var(--black); text-wrap: balance; }
+.mx-title em { font-style: normal; background: var(--amber); color: var(--black); display: inline-block; padding: 0 .06em .02em; margin-left: -.01em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+
+.mx-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 18px; border-bottom: 1px solid var(--black); font-family: var(--mono); font-size: 9px; line-height: 1.5; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.mx-meta b { color: var(--black); font-weight: 600; margin-right: 4px; }
+.mx-meta span { white-space: nowrap; }
+
+
+.mx-body { padding: 0; opacity: var(--mx-out, 1); }
+.mx-tender svg.tstage { width: 100%; height: auto; }
+
+
+.mx-foot { border-top: 2px solid var(--black); background: var(--white); color: var(--black); }
+.foot-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; min-height: 42px; }
+.foot-idx { font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: .05em; color: var(--muted); border-right: 1px solid var(--black); padding-right: 10px; white-space: nowrap; flex: none; }
+.mx-cap { flex: 1; display: grid; align-items: center; opacity: var(--mx-out, 1); font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--black); }
+.mx-cap > span { grid-area: 1 / 1; opacity: 0; }
+.foot-dots { margin-left: auto; display: flex; gap: 4px; flex: none; }
+.foot-dots i { display: block; width: 12px; height: 4px; background: var(--steel); }
+.foot-dots i.on { background: var(--black); }
+
+
+.mx-head .mx-ctl { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; padding: 0; border: 2px solid var(--black); border-radius: 0; background: var(--amber); color: var(--black); cursor: pointer; display: grid; place-items: center; }
+.mx-head .mx-ctl:hover { background: var(--black); color: var(--amber); }
+.mx-head .mx-ctl:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; box-shadow: 4px 4px 0 var(--amber); }
+.mx .mx-ctl.mx-ctl svg { position: static; width: 10px; height: 10px; margin: 0; }
+.mx-ctl .i-play { display: none; }
+.mx-ctl[aria-pressed="true"] { background: var(--white); }
+.mx-ctl[aria-pressed="true"]:hover { background: var(--black); }
+.mx-ctl[aria-pressed="true"] .i-play { display: block; }
+.mx-ctl[aria-pressed="true"] .i-pause { display: none; }
+.mx-rec .mx-ctl { display: none; }
+
+
+.mx-tender .sep { stroke: #111213; stroke-width: 1; }
+.mx-tender .tlb { font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: .06em; fill: #111213; }
+.mx-tender .tlm { font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: .05em; fill: #5f676d; }
+.mx-tender .ret-dash { fill: none; stroke: #111213; stroke-width: 1; stroke-dasharray: 2 3; stroke-linecap: butt; opacity: .38; }
+.mx-tender .ret-dash.on { opacity: .9; }
+.mx-tender .pdf-bg { fill: #fff; stroke: #111213; stroke-width: 1; }
+.mx-tender .pdf-line { fill: #e8eaeb; }
+.mx-tender .pdf-meta { font-family: var(--mono); font-size: 8px; fill: #5f676d; letter-spacing: .03em; }
+.mx-tender .q-bg { fill: #fff1b8; opacity: .35; }
+.mx-tender .q-bar { fill: #ffc400; opacity: .45; }
+.mx-tender .q-hi { fill: none; stroke: #ffc400; stroke-width: 1.5; opacity: 0; }
+.mx-tender .q-title { font-size: 10.5px; font-weight: 700; fill: #111213; }
+.mx-tender .q-sub { font-size: 9.5px; font-weight: 400; fill: #3d4348; }
+.mx-tender .back-label { font-family: var(--mono); font-size: 8px; font-weight: 600; letter-spacing: .06em; fill: #5f676d; }
+.mx-tender .back-text { font-size: 9.5px; font-weight: 500; fill: #3d4348; }
+.mx-tender .back-arrow { fill: none; stroke: #111213; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.mx-tender .dash-h { stroke: #cfd4d7; stroke-width: 1; stroke-dasharray: 3 3; }
+
+
+.mx-tender .srct rect { stroke-width: 1; }
+.mx-tender .srct text { font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: .02em; }
+.mx-tender .srct.neutral rect { fill: #fff; stroke: #111213; }
+.mx-tender .srct.neutral text { fill: #111213; }
+.mx-tender .srct.hot rect { fill: #ffc400; stroke: #111213; }
+.mx-tender .srct.hot text { fill: #111213; }
+
+
+.mx-tender .tbl-bg { fill: #fff; stroke: #111213; stroke-width: 1; }
+.mx-tender .row-bg { fill: #fff; }
+.mx-tender .row-hi { fill: #ffc400; opacity: 0; }
+.mx-tender .tbl-head { fill: #111213; }
+.mx-tender .tbl-th { font-family: var(--mono); font-size: 8px; font-weight: 500; letter-spacing: .05em; fill: #fff; text-transform: uppercase; }
+.mx-tender .row-num { font-family: var(--mono); font-size: 8.5px; font-weight: 500; fill: #5f676d; }
+.mx-tender .row-num.hi { fill: #111213; font-weight: 700; opacity: 0; }
+.mx-tender .row-task { font-size: 11px; font-weight: 700; fill: #111213; }
+.mx-tender .row-out { font-size: 10.5px; font-weight: 400; fill: #3d4348; }
+.mx-tender .ic-check { fill: none; stroke: #1d6b45; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.mx-tender .ic-act { fill: #111213; opacity: 0; }
+.mx-tender .ic-pend { fill: none; stroke: #cfd4d7; stroke-width: 1; opacity: 1; }
+
+
+.mx-tender .chip { opacity: 0; }
+.mx-tender .chip rect { stroke-width: 1; }
+.mx-tender .chip text { font-family: var(--ui); font-size: 8.5px; font-weight: 700; }
+.mx-tender .chip .dot { stroke: none; }
+.mx-tender .chip.pend rect { fill: #fff; stroke: #111213; }
+.mx-tender .chip.pend text { fill: #111213; }
+.mx-tender .chip.pend .dot { fill: #111213; }
+.mx-tender .chip.ok rect { fill: #dcefe3; stroke: #1d6b45; }
+.mx-tender .chip.ok text { fill: #1d6b45; }
+.mx-tender .chip.ok .dot { fill: #1d6b45; }
+.mx-tender .chip.warn rect { fill: #f8e9c6; stroke: #8a5600; }
+.mx-tender .chip.warn text { fill: #8a5600; }
+.mx-tender .chip.warn .dot { fill: #8a5600; }
+.mx-tender .chip.info rect { fill: #e1e9f5; stroke: #1b4e9b; }
+.mx-tender .chip.info text { fill: #1b4e9b; }
+.mx-tender .chip.info .dot { fill: #1b4e9b; }
+
+
+.mx-tender .book-back { fill: #e8eaeb; stroke: #111213; stroke-width: 1; }
+.mx-tender .book-bg { fill: #fff; stroke: #111213; stroke-width: 2; }
+.mx-tender .bk-meta { font-family: var(--mono); font-size: 8px; font-weight: 500; fill: #5f676d; letter-spacing: .05em; }
+.mx-tender .bk-title { font-family: var(--display); font-size: 16px; font-weight: 800; letter-spacing: -.03em; fill: #111213; }
+.mx-tender .bk-sub { font-size: 9px; fill: #3d4348; }
+.mx-tender .bk-line-base { fill: #e8eaeb; }
+.mx-tender .bk-line-fill { fill: #111213; }
+.mx-tender .stamp { opacity: 0; }
+.mx-tender .stamp rect { fill: #1d6b45; }
+.mx-tender .stamp text { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: .05em; fill: #fff; }
+.mx-tender .legend-t { font-family: var(--mono); font-size: 8.5px; font-weight: 500; letter-spacing: .04em; fill: #5f676d; }
+.mx-tender .legend-t b { fill: #111213; font-weight: 600; }
+
+
+.mx-tender .mo path { fill: none; stroke: none; }
+.mx-tender .tok { fill: #ffc400; stroke: #111213; stroke-width: 1; opacity: 0; }
+.mx-tender .tagtok { opacity: 0; }
+.mx-tender .tagtok rect { fill: #ffc400; stroke: #111213; stroke-width: 1; }
+.mx-tender .tagtok text { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .02em; fill: #111213; }
+.mx-tender .oktok { opacity: 0; }
+.mx-tender .oktok rect { fill: #1d6b45; stroke: #fff; stroke-width: 1; }
+.mx-tender .oktok path { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+
+@container mxc (max-width: 480px) {
+  .mx-head { padding: 13px 52px 10px 14px; }
+  .mx-title { font-size: 21px; line-height: 1.2; letter-spacing: -.035em; }
+  .mx-meta { padding: 6px 14px; font-size: 8.5px; gap: 3px 12px; }
+  .mx-mast { padding: 6px 12px; font-size: 9.5px; }
+  .foot-row { padding: 8px 12px; gap: 8px; }
+  .mx-cap { font-size: 12.5px; }
+  .foot-dots { display: none; }
+  .mx-head .mx-ctl { top: 11px; right: 11px; width: 26px; height: 26px; }
+}
+
+</style>
+<script>
+/* mx-figure driver — vanilla JS, no dependencies. Drop into <head> or before the figure script.
+ *
+ * Contract
+ *   MX.mount(root, { duration, hold, poster, speed, loop, setup, render })
+ *   setup(ctx)  builds or rebuilds the picture for ctx.width / ctx.narrow (runs at mount and on resize).
+ *   render(t)   draws the picture at t ms, 0 <= t <= duration. It MUST be a pure function of t:
+ *               render(500) after render(9000) must draw the same frame as render(500) alone.
+ *
+ * Lifecycle
+ *   1. First paint is the poster frame (default: the end frame), so a hidden or off-screen figure shows a finished still.
+ *   2. When >=30% visible it plays 0..duration, holds the last frame for `hold` ms, fades the body 380 ms, loops.
+ *   3. Scrolling out pauses; scrolling back resumes unless the reader pressed pause.
+ *   4. A pause/play button is injected into `.mx-head` (or root). `prefers-reduced-motion` keeps the poster and hides the button.
+ *   5. root.__mx.seek(ms) / .play() / .pause() / .rebuild() exist for screenshots, video recording and QA.
+ *      Set window.__MX_RECORD = true before load to hide the button and tag the root with .mx-rec.
+ */
+window.MX = (function () {
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var FADE = 380;
+  var SPEED = 1.4; // the figures were authored slower than they read; one global speed-up
+
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  /* seg(t, a, b): 0 before a, 1 after b, linear in between. The workhorse of every timeline. */
+  function seg(t, a, b) { return clamp((t - a) / (b - a)); }
+  var ease = {
+    out: function (p) { return 1 - Math.pow(1 - p, 3); },
+    inn: function (p) { return p * p * p; },
+    inOut: function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; },
+    back: function (p) { var c = 1.4; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); }
+  };
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function sm(p) { return p * p * (3 - 2 * p); } // smoothstep
+  function fmt(n, digits) {
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 });
+  }
+  function attrs(node, a) { if (a) for (var k in a) if (a[k] != null) node.setAttribute(k, a[k]); return node; }
+  /* el(): SVG element, h(): HTML element. Both take attributes, an optional parent and optional text. */
+  function el(tag, a, parent, text) {
+    var n = attrs(document.createElementNS(SVG_NS, tag), a);
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function h(tag, a, parent, text) {
+    var n = attrs(document.createElement(tag), a);
+    if (text != null) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  /* show(node, p, dy): opacity p, plus an optional rise of dy px that settles at p = 1. */
+  function show(node, p, dy) {
+    node.style.opacity = p <= 0 ? 0 : p >= 1 ? 1 : p;
+    if (dy) node.style.transform = p >= 1 ? '' : 'translateY(' + ((1 - p) * dy).toFixed(2) + 'px)';
+  }
+  /* draw(path, p): reveal the first share p of a stroke. The path needs pathLength="1". */
+  function draw(path, p) {
+    if (p <= 0) { path.style.visibility = 'hidden'; return; }
+    path.style.visibility = '';
+    path.style.strokeDasharray = '1 1';
+    path.style.strokeDashoffset = String(1 - clamp(p));
+  }
+  /* along(path, p): the point at share p of a path's length. Cached: do not morph path `d` after first use. */
+  function along(path, p) {
+    var len = path.__len || (path.__len = path.getTotalLength());
+    return path.getPointAtLength(clamp(p) * len);
+  }
+  /* line(points): an SVG path through [x, y] points. */
+  function line(points) {
+    var d = '';
+    for (var i = 0; i < points.length; i++) d += (i ? ' L' : 'M') + points[i][0].toFixed(1) + ' ' + points[i][1].toFixed(1);
+    return d;
+  }
+  /* rng(seed): repeatable [0,1) generator. A seekable figure must never call Math.random. */
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* caption(host, items): one caption line that changes with the story. items = [{ at: ms, text }, ...] in time order.
+   * Every line is stacked in the same grid cell from the start, so the box is as tall as its tallest line and the
+   * figure never changes height when the line changes. Returns a function of t; call it from render(t). */
+  function caption(host, items) {
+    var box = h('div', { 'class': 'mx-cap' }, host), spans = [];
+    for (var i = 0; i < items.length; i++) spans.push(h('span', null, box, items[i].text));
+    return function (t) {
+      for (var i = 0; i < items.length; i++) {
+        var a = items[i].at, b = i + 1 < items.length ? items[i + 1].at : Infinity;
+        var p = t < a ? 0 : Math.min(seg(t, a, a + 260), b === Infinity ? 1 : 1 - seg(t, b - 200, b));
+        spans[i].style.opacity = p.toFixed(3);
+        spans[i].setAttribute('aria-hidden', String(p < 0.5));
+      }
+    };
+  }
+  function reduced() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function mount(root, opts) {
+    var speed = opts.speed == null ? SPEED : opts.speed;
+    var duration = opts.duration / speed;          // driver ms = written ms / speed
+    var hold = opts.hold == null ? 2600 : opts.hold;
+    var total = duration + hold;
+    var poster = (opts.poster == null ? opts.duration : opts.poster) / speed;
+    function written(ms) { return Math.round(ms * speed * 1000) / 1000; } // driver ms -> figure's authored ms
+    var recording = !!window.__MX_RECORD;
+    var ctx = { root: root, width: 0, narrow: false };
+    var t = poster, playing = false, raf = 0, last = 0, userPaused = false, started = false, btn = null, built = false;
+
+    function size() {
+      var w = Math.round(root.getBoundingClientRect().width);
+      if (!w || w === ctx.width) return false;
+      ctx.width = w;
+      ctx.narrow = w < (root.getAttribute('data-narrow') ? parseFloat(root.getAttribute('data-narrow')) : 480);
+      return true;
+    }
+    function paint() {
+      if (!built) return;
+      var out = (opts.loop === false || t <= total - FADE) ? 1 : clamp((total - t) / FADE);
+      root.style.setProperty('--mx-out', out.toFixed(3));
+      opts.render(t >= duration ? opts.duration : written(t), ctx, written(t));
+    }
+    function frame(ts) {
+      if (!playing) return;
+      if (last) t += Math.min(ts - last, 100); // cap the step so a backgrounded tab does not jump the story
+      last = ts;
+      if (t >= total) {
+        if (opts.loop === false) { t = total; playing = false; }
+        else t = t % total;
+      }
+      paint();
+      if (playing) raf = requestAnimationFrame(frame);
+      else sync();
+    }
+    function play() {
+      if (playing) return;
+      if (!started || t >= total) t = 0; // first play starts from 0, not from the poster frame
+      started = true; playing = true; last = 0;
+      raf = requestAnimationFrame(frame);
+      sync();
+    }
+    function pause() { playing = false; cancelAnimationFrame(raf); sync(); }
+    function sync() {
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', String(!playing));
+      btn.setAttribute('aria-label', playing ? 'Pause the animation' : 'Play the animation');
+    }
+    /* A figure mounted while hidden has no usable width; wait until it does, or setup would lay out for a width
+     * the reader never sees. <120px is treated as "not laid out yet". */
+    function rebuild() { if (!ctx.width || ctx.width < 120) return; if (opts.setup) opts.setup(ctx); built = true; paint(); }
+
+    root.__mx = {
+      duration: duration, hold: hold, total: total, poster: poster, speed: speed,
+      seek: function (ms) { pause(); t = Math.max(0, Math.min(ms, total)); paint(); },
+      play: play, pause: pause,
+      rebuild: function () { ctx.width = 0; size(); rebuild(); }
+    };
+    if (recording) root.classList.add('mx-rec');
+
+    var head = root.querySelector('.mx-head') || root;
+    if (!recording && !reduced()) {
+      btn = h('button', { 'class': 'mx-ctl', type: 'button' }, head);
+      btn.innerHTML = '<svg class="i-pause" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.6" height="8" rx="0.8" fill="currentColor"/><rect x="5.9" y="1" width="2.6" height="8" rx="0.8" fill="currentColor"/></svg>'
+        + '<svg class="i-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.4 1.2v7.6L8.8 5z" fill="currentColor"/></svg>';
+      btn.addEventListener('click', function () {
+        if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); }
+      });
+    }
+
+    size();
+    rebuild();
+    sync();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { if (size()) rebuild(); }).observe(root);
+    }
+    if (recording || reduced() || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.3) { if (!userPaused) play(); }
+        else if (!entries[i].isIntersecting) pause();
+      }
+    }, { threshold: [0, 0.3, 0.6] }).observe(root);
+  }
+
+  return {
+    mount: mount, seg: seg, clamp: clamp, ease: ease, lerp: lerp, smooth: sm, fmt: fmt,
+    el: el, h: h, show: show, draw: draw, along: along, line: line, rng: rng, caption: caption, reduced: reduced
+  };
+})();
+
+</script>
+</head>
+<body>
+<main id="figure-host" aria-label="Draftender tender task animation"></main>
+
+<template id="figure-tender"><div class="mx mx-tender" data-fig="tender">
+
+<div class="mx-mast"><span class="sq"></span><b>Draftender · Tender Task</b><span class="r">FORM 01 · 144 P → 1 BOOK</span></div>
+<div class="mx-head">
+  <div class="mx-k">Tender task · One 144-page tender document</div>
+  <div class="mx-title">Turn a 144-page tender into <em>checkable tasks</em>.</div>
+</div>
+<div class="mx-meta">
+  <span><b>RULE</b>Source → Verify → Audit</span>
+  <span><b>GATE</b>Unconfirmed stays out</span>
+  <span><b>SAMPLE</b>Sample data · 144 P</span>
+  <span><b>STATUS</b>Submission-ready · PDF</span>
+</div>
+<div class="mx-body"><div class="stage"></div></div>
+<div class="mx-foot"></div>
+
+</div></template>
+
+<script>
+
+var figureScripts = {};
+
+figureScripts["tender"] = function () {
+(function () {
+  'use strict';
+  var root = document.querySelector('#figure-host .mx');
+  var stage = root.querySelector('.stage');
+  var foot = root.querySelector('.mx-foot');
+  var E = MX.ease, sm = MX.smooth;
+  var cap, g = {};
+
+  var ARIA = 'Draftender tender task animation. On the left is page 76 of a 144-page tender document, with the scoring table quote “Technical response (20 pts)”. ' +
+    'In the middle is Draftender\'s seven-row task register: 01 Interpret, 02 Requirements, 03 Materials, 04 Outline, 05 Draft, 06 Check, 07 Export. ' +
+    'Amber square tokens flow from the source page and light up the current task row; the active row turns amber, then changes to a green check and “Matched” when done. ' +
+    'During 05 Draft, the §P76 source tag travels along the dashed line from the source into the task row, waits for human confirmation, then returns to the source page with a green check. ' +
+    'After 07 Export, tokens enter the final document on the right, page lines fill, and a green “FINAL · APPROVED” stamp lands; the bottom checks show all 12 requirements have chapters and quoted sources are verified.';
+
+
+  var R    = [800, 2300, 3500, 4350, 5350, 7350, 8500];   
+  var DONE = [2300, 3500, 4300, 5200, 6850, 8350, 9550];  
+  var HIEND= [2300, 3500, 4300, 5200, 7150, 8350, 9900];  
+  var TASKS = [
+    { name: 'Interpret', out: '7 focus points',      act: 'Reading', done: 'Matched' },
+    { name: 'Requirements', out: '12 → sections',    act: 'Processing', done: 'Matched' },
+    { name: 'Materials', out: 'Tech / commercial',   act: 'Processing', done: 'Matched' },
+    { name: 'Outline', out: 'Commercial / technical', act: 'Processing', done: 'Matched' },
+    { name: 'Draft', out: 'Quote source',            act: 'Writing', done: 'Confirmed' },
+    { name: 'Check', out: 'Paragraph review',        act: 'Pending', done: 'Passed' },
+    { name: 'Export', out: 'Final PDF',              act: 'Exporting', done: 'Final' }
+  ];
+  var QUOTE_AT = [6000, 6600];   
+  var BACK_AT  = [6650, 7100];   
+  var BOOK_AT  = [8850, 9450];   
+  var STAMP_AT = [9250, 9430];   
+  var CAPS = [
+    { at: -300, text: 'Draftender reads 144 pages: 7 interpretation points, 12 requirements, then materials and outline tasks.' },
+    { at: 5250, text: 'Commercial and technical bids draft in parallel; each paragraph cites its source for human confirmation.' },
+    { at: 7600, text: 'Checks pass before export: the final bid follows tender order and gets the final stamp.' }
+  ];
+  var END = 10200, HOLD = 2800;
+  var TOK_LEAD = 640, TOK_T = 520, TOK_GAP = 85;
+
+
+  function rp(pts, r) {
+
+    var clean = [pts[0]], ci;
+    for (ci = 1; ci < pts.length; ci++) {
+      if (Math.abs(pts[ci][0] - clean[clean.length - 1][0]) + Math.abs(pts[ci][1] - clean[clean.length - 1][1]) > 0.01) clean.push(pts[ci]);
+    }
+    pts = clean;
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1], i, a, p, b, la, lb, q;
+    for (i = 1; i < pts.length - 1; i++) {
+      a = pts[i - 1]; p = pts[i]; b = pts[i + 1];
+      la = Math.abs(p[0] - a[0]) + Math.abs(p[1] - a[1]);
+      lb = Math.abs(b[0] - p[0]) + Math.abs(b[1] - p[1]);
+      q = Math.min(r || 0, la / 2, lb / 2);
+      d += ' L' + (p[0] + (a[0] - p[0]) * q / la) + ' ' + (p[1] + (a[1] - p[1]) * q / la) +
+           ' Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + (b[0] - p[0]) * q / lb) + ' ' + (p[1] + (b[1] - p[1]) * q / lb);
+    }
+    p = pts[pts.length - 1];
+    return d + ' L' + p[0] + ' ' + p[1];
+  }
+
+  function setup(ctx) {
+    var w = stage.clientWidth || (ctx.width - 4);
+    var nar = w < 760;                               
+    var W = w, H = nar ? 508 : 250;
+    stage.textContent = '';
+
+
+    foot.textContent = '';
+    var frow = MX.h('div', { 'class': 'foot-row' }, foot);
+    g.footIdx = MX.h('span', { 'class': 'foot-idx' }, frow, '01 / 03');
+    cap = MX.caption(frow, CAPS);
+    g.capDots = [];
+    var dots = MX.h('span', { 'class': 'foot-dots', 'aria-hidden': 'true' }, frow);
+    for (var di = 0; di < 3; di++) {
+      var dn = MX.h('i', null, dots);
+      if (di === 0) dn.className = 'on';
+      g.capDots.push(dn);
+    }
+
+    var svg = MX.el('svg', { 'class': 'tstage', viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': ARIA }, stage);
+    var gBase = MX.el('g', null, svg), gLeft = MX.el('g', null, svg), gTbl = MX.el('g', null, svg),
+        gBookG = MX.el('g', null, svg), gMo = MX.el('g', { 'class': 'mo' }, svg), gTok = MX.el('g', null, svg),
+        gLeg = MX.el('g', null, svg);
+
+    function rect(p, cls, x, y, ww, hh) {
+      return MX.el('rect', { 'class': cls, x: x, y: y, width: ww, height: hh }, p);
+    }
+    function text(p, cls, x, y, s, anchor) {
+      return MX.el('text', { 'class': cls, x: x, y: y, 'text-anchor': anchor || null }, p, s);
+    }
+
+    function chip(p, xRight, cy, label, kind) {
+      var grp = MX.el('g', { 'class': 'chip ' + kind }, p);
+      var t = MX.el('text', { x: 0, y: cy + 3 }, grp, label);
+      var tw = Math.max(28, Math.ceil(t.getComputedTextLength()) + 24);
+      var h = 15, x = xRight - tw, y = cy - h / 2;
+      var rct = MX.el('rect', { x: x, y: y, width: tw, height: h }, grp);
+      var dot = MX.el('circle', { 'class': 'dot', cx: x + 7, cy: cy, r: 2.2 }, grp);
+      grp.insertBefore(rct, dot);
+      t.setAttribute('x', x + 12.5);
+      return grp;
+    }
+
+    function tag(p, x, cy, label, kind) {
+      var grp = MX.el('g', { 'class': 'srct ' + kind }, p);
+      var t = MX.el('text', { x: 0, y: cy + 3 }, grp, label);
+      var tw = Math.ceil(t.getComputedTextLength()) + 12;
+      var h = 15;
+      var rct = MX.el('rect', { x: x, y: cy - h / 2, width: tw, height: h }, grp);
+      grp.insertBefore(rct, t);
+      t.setAttribute('x', x + 6);
+      grp.__w = tw;
+      return grp;
+    }
+
+
+    var k, i;
+    var X1 = 0, X2 = 0, x0, tw, ROW, rowTop, headH, rowY = [];
+    var pdf, quote, book, bk, chipACy, chipBCy, gutterX, bookMidY, tagY, lab1Y, lab2Y, lab3Y, lab1X, lab2X, lab3X, col1Right, col2Right, col3Right;
+    var srcPts = [], citePts, backPts, bookPts;
+
+    if (!nar) {
+      X1 = Math.round(W * 0.29); X2 = Math.round(W * 0.76);
+      rowTop = 27; headH = 18; ROW = 26;
+      x0 = X1 + 12; tw = (X2 - 12) - x0;
+      for (k = 0; k < 7; k++) rowY[k] = rowTop + headH + ROW * (k + 0.5);
+      pdf = { x: 12, y: 27, w: X1 - 24, h: 126 };
+      quote = { x: 18, y: 68, w: X1 - 36, h: 42 };
+      book = { x: X2 + 12, y: 27, w: W - 24 - (X2 + 12), h: 110 };
+      bk = { meta: 11, title: 28, sub1: 41, sub2: 52, l1: 60, l2: 66, l3: 72, stampY: 80, stampH: 15, stampTxt: 90 };
+      chipACy = book.y + book.h + 22; chipBCy = chipACy + 18;
+      gutterX = X1; bookMidY = book.y + 54;   
+      tagY = quote.y + quote.h + 8 + 7.5;
+      lab1Y = lab2Y = lab3Y = 17; lab1X = 12; lab2X = X1 + 12; lab3X = X2 + 12;
+      col1Right = X1 - 12; col2Right = X2 - 12; col3Right = W - 12;
+      for (k = 0; k < 7; k++) {
+        var sy = 50 + (k % 4) * 15;
+        srcPts.push([[pdf.x + pdf.w, sy], [gutterX, sy], [gutterX, rowY[k]], [x0, rowY[k]]]);
+      }
+
+      var qp = [[quote.x + quote.w, quote.y + quote.h / 2], [gutterX, quote.y + quote.h / 2], [gutterX, rowY[4]]];
+      citePts = qp;                                  
+      backPts = qp.concat([[x0 - 2, rowY[4]]]);
+      bookPts = [[x0 + tw, rowY[6]], [X2 + 6, rowY[6]], [X2 + 6, bookMidY], [book.x, bookMidY]];
+    } else {
+      rowTop = 148; headH = 18; ROW = 25;
+      x0 = 12; tw = W - 24;
+      for (k = 0; k < 7; k++) rowY[k] = rowTop + headH + ROW * (k + 0.5);
+      pdf = { x: 12, y: 24, w: W - 24, h: 96 };
+      quote = { x: 18, y: 42, w: W - 36, h: 40 };
+      book = { x: 12, y: 374, w: W - 24, h: 88 };
+      bk = { meta: 10, title: 25, sub1: 37, sub2: 47, l1: 54, l2: 60, l3: 66, stampY: 72, stampH: 14, stampTxt: 82 };
+      chipACy = 476; chipBCy = 494;
+      gutterX = 7; bookMidY = book.y + 44;
+      tagY = quote.y + quote.h + 8 + 7.5;
+      lab1Y = 17; lab2Y = 141; lab3Y = 368; lab1X = lab2X = lab3X = 12;
+      col1Right = col2Right = col3Right = W - 12;
+      for (k = 0; k < 7; k++) {
+        srcPts.push([[30, pdf.y + pdf.h], [30, pdf.y + pdf.h + 10], [gutterX, pdf.y + pdf.h + 10], [gutterX, rowY[k]], [x0, rowY[k]]]);
+      }
+
+      citePts = [[quote.x + quote.w / 2, quote.y + quote.h], [quote.x + quote.w / 2, 132]];
+      backPts = srcPts[4];
+      bookPts = [[x0 + tw / 2, rowTop + headH + ROW * 7], [x0 + tw / 2, book.y]];
+    }
+
+
+    if (!nar) {
+      MX.el('line', { 'class': 'sep', x1: X1, x2: X1, y1: 0, y2: H }, gBase);
+      MX.el('line', { 'class': 'sep', x1: X2, x2: X2, y1: 0, y2: H }, gBase);
+    } else {
+      MX.el('line', { 'class': 'sep', x1: 0, x2: W, y1: 130, y2: 130 }, gBase);
+      MX.el('line', { 'class': 'sep', x1: 0, x2: W, y1: 357, y2: 357 }, gBase);
+    }
+    g.citeDash = MX.el('path', { 'class': 'ret-dash', d: rp(backPts, 4) }, gBase);
+    text(gBase, 'tlb', lab1X, lab1Y, '01 / Source');
+    text(gBase, 'tlm', col1Right, lab1Y, '§Scoring · P76', 'end');
+    text(gBase, 'tlb', lab2X, lab2Y, '02 / TASKS');
+    text(gBase, 'tlm', col2Right, lab2Y, nar ? '7 items' : '7 items · sample data', 'end');
+    text(gBase, 'tlb', lab3X, lab3Y, '03 / Final');
+    text(gBase, 'tlm', col3Right, lab3Y, 'PDF', 'end');
+
+
+    rect(gLeft, 'pdf-bg', pdf.x, pdf.y, pdf.w, pdf.h);
+    text(gLeft, 'pdf-meta', pdf.x + 6, pdf.y + 10.5, 'Tender document · 144 P');
+    text(gLeft, 'pdf-meta', pdf.x + pdf.w - 6, pdf.y + 10.5, 'P.76', 'end');
+    if (!nar) {
+      var lws = [0.8, 1, 0.6], lys = [pdf.y + 18, pdf.y + 25, pdf.y + 32];
+      for (i = 0; i < 3; i++) rect(gLeft, 'pdf-line', pdf.x + 6, lys[i], (pdf.w - 12) * lws[i], 3);
+    }
+    g.quoteBg = rect(gLeft, 'q-bg', quote.x, quote.y, quote.w, quote.h);
+    g.quoteBar = rect(gLeft, 'q-bar', quote.x, quote.y, 3, quote.h);
+    text(gLeft, 'q-title', quote.x + 9, quote.y + 15, 'Technical response (20 pts)');
+    text(gLeft, 'q-sub', quote.x + 9, quote.y + 28.5, 'Point-by-point response to technical specs...');
+    g.quoteHi = rect(gLeft, 'q-hi', quote.x, quote.y, quote.w, quote.h);
+    g.tagNeutral = tag(gLeft, pdf.x + 6, tagY, '§Scoring · P76', 'neutral');
+    tag(gLeft, pdf.x + 6 + g.tagNeutral.__w + 5, tagY, '§3.2.2 · P42', 'neutral');
+    g.tagHot = tag(gLeft, pdf.x + 6, tagY, '§Scoring · P76', 'hot');
+    g.tagHot.style.opacity = '0';
+    if (!nar) {
+      MX.el('line', { 'class': 'dash-h', x1: 12, x2: X1 - 12, y1: 163, y2: 163 }, gLeft);
+      text(gLeft, 'back-label', 12, 178, 'SOURCE CHAIN');
+      MX.el('path', { 'class': 'back-arrow', d: 'M46 192 L18 192 M24 187.5 L18 192 L24 196.5' }, gLeft);
+      text(gLeft, 'back-text', 52, 195.5, 'Each requirement links back to source');
+    }
+
+
+    rect(gTbl, 'tbl-bg', x0, rowTop, tw, headH + ROW * 7);
+    g.hi = [];
+    for (k = 0; k < 7; k++) g.hi.push(rect(gTbl, 'row-hi', x0 + 1, rowTop + headH + ROW * k, tw - 2, ROW));
+    rect(gTbl, 'tbl-head', x0, rowTop, tw, headH);
+    text(gTbl, 'tbl-th', x0 + 6, rowTop + 12.5, '#');
+    text(gTbl, 'tbl-th', x0 + 36, rowTop + 12.5, 'Task');
+    text(gTbl, 'tbl-th', x0 + 132, rowTop + 12.5, 'Output');
+    text(gTbl, 'tbl-th', x0 + tw - 6, rowTop + 12.5, 'Status', 'end');
+    for (k = 0; k <= 6; k++) MX.el('line', { 'class': 'sep', x1: x0, x2: x0 + tw, y1: rowTop + headH + ROW * k, y2: rowTop + headH + ROW * k }, gTbl);
+
+    g.num = []; g.numHi = []; g.check = []; g.act = []; g.pend = []; g.actChip = []; g.doneChip = [];
+    for (k = 0; k < 7; k++) {
+      var cy = rowY[k], icx = x0 + 24;
+      g.num.push(text(gTbl, 'row-num', x0 + 6, cy + 3, '0' + (k + 1)));
+      g.numHi.push(text(gTbl, 'row-num hi', x0 + 6, cy + 3, '0' + (k + 1)));
+      g.pend.push(rect(gTbl, 'ic-pend', icx - 2.5, cy - 2.5, 5, 5));
+      g.act.push(rect(gTbl, 'ic-act', icx - 3, cy - 3, 6, 6));
+      g.check.push(MX.el('path', { 'class': 'ic-check', d: 'M' + (icx - 3.6) + ' ' + (cy + 0.4) + ' l2.4 2.4 l4.2 -4.6' }, gTbl));
+      text(gTbl, 'row-task', x0 + 36, cy + 3.8, TASKS[k].name);
+      text(gTbl, 'row-out', x0 + 132, cy + 3.6, TASKS[k].out);
+      g.actChip.push(chip(gTbl, x0 + tw - 6, cy, TASKS[k].act, 'pend'));
+      g.doneChip.push(chip(gTbl, x0 + tw - 6, cy, TASKS[k].done, k === 6 ? 'info' : 'ok'));
+      if (k === 4) g.warnChip = chip(gTbl, x0 + tw - 6, cy, 'To verify', 'warn');
+    }
+    if (!nar) {
+      for (i = 0; i < 3; i++) { var tk = rect(gLeg, 'tok', x0 + i * 10, 236.5, 6, 6); tk.style.opacity = '1'; }
+      text(gLeg, 'legend-t', x0 + 38, 242, 'Task tokens');
+      text(gLeg, 'legend-t', x0 + tw, 242, 'Source → Task → Final · one line', 'end');
+    }
+
+
+    rect(gBookG, 'book-back', book.x + 4, book.y + 4, book.w, book.h);
+    rect(gBookG, 'book-bg', book.x, book.y, book.w, book.h);
+    var bxi = book.x + 10;
+    text(gBookG, 'bk-meta', bxi, book.y + bk.meta, 'Bid document');
+    text(gBookG, 'bk-meta', book.x + book.w - 10, book.y + bk.meta, '01', 'end');
+    text(gBookG, 'bk-title', bxi, book.y + bk.title, 'Tech · Commercial');
+    text(gBookG, 'bk-sub', bxi, book.y + bk.sub1, 'Assemble in tender order');
+    text(gBookG, 'bk-sub', bxi, book.y + bk.sub2, 'Cover / TOC / Body / Annex');
+    var lw = book.w - 20, lwsB = [lw, lw * 0.7, lw * 0.5], lysB = [bk.l1, bk.l2, bk.l3];
+    g.bkLines = []; g.bkW = lwsB;
+    for (i = 0; i < 3; i++) {
+      rect(gBookG, 'bk-line-base', bxi, book.y + lysB[i], lwsB[i], 3);
+      g.bkLines.push(rect(gBookG, 'bk-line-fill', bxi, book.y + lysB[i], 0, 3));
+    }
+    g.stamp = MX.el('g', { 'class': 'stamp' }, gBookG);
+    rect(g.stamp, null, bxi, book.y + bk.stampY, 94, bk.stampH);
+    MX.el('text', { x: bxi + 47, y: book.y + bk.stampTxt, 'text-anchor': 'middle' }, g.stamp, 'FINAL · APPROVED');
+    g.chipA = tag(gBookG, book.x, chipACy, '12/12 requirements mapped', 'neutral');
+    g.chipB = tag(gBookG, book.x, chipBCy, 'Quotes verified', 'neutral');
+    g.chipBHot = tag(gBookG, book.x, chipBCy, 'Quotes verified', 'hot');
+    g.chipBHot.style.opacity = '0';
+
+
+    g.srcPathM = [];
+    for (k = 0; k < 7; k++) g.srcPathM.push(MX.el('path', { d: rp(srcPts[k], 4) }, gMo));
+    g.citePathM = MX.el('path', { d: rp(citePts, 4) }, gMo);
+    g.backPathM = MX.el('path', { d: rp(backPts, 4) }, gMo);
+    g.bookPathM = MX.el('path', { d: rp(bookPts, 4) }, gMo);
+
+    g.tokens = [];
+    for (k = 0; k < 7; k++) {
+      var arr = [];
+      for (i = 0; i < 3; i++) arr.push(rect(gTok, 'tok', 0, 0, 6, 6));
+      g.tokens.push(arr);
+    }
+    g.bookTok = [];
+    for (i = 0; i < 3; i++) g.bookTok.push(rect(gTok, 'tok', 0, 0, 6, 6));
+
+
+    g.citeTok = MX.el('g', { 'class': 'tagtok' }, gTok);
+    rect(g.citeTok, null, 0, 0, 24, 14);
+    MX.el('text', { x: 12, y: 10, 'text-anchor': 'middle' }, g.citeTok, '§P76');
+
+    g.backTok = MX.el('g', { 'class': 'oktok' }, gTok);
+    MX.el('rect', { x: -4.5, y: -4.5, width: 9, height: 9 }, g.backTok);
+    MX.el('path', { d: 'M-2.4 0 l1.7 1.7 l3.1 -3.4' }, g.backTok);
+  }
+
+  function putTok(n, p, o) {
+    var on = p && o > 0;
+    if (on) { n.setAttribute('x', (p.x - 3).toFixed(1)); n.setAttribute('y', (p.y - 3).toFixed(1)); }
+    n.style.opacity = on ? Math.min(1, o).toFixed(2) : '0';
+  }
+
+  function render(t) {
+    cap(t);
+    var k, j, d, q, p, o, hi, done, ac, dc, wc, launch, dur;
+
+
+    var ci = 0;
+    for (k = 0; k < CAPS.length; k++) if (t >= CAPS[k].at) ci = k;
+    var idxTxt = '0' + (ci + 1) + ' / 0' + CAPS.length;
+    if (g.footIdx.textContent !== idxTxt) g.footIdx.textContent = idxTxt;
+    for (k = 0; k < 3; k++) g.capDots[k].className = k === ci ? 'on' : '';
+
+
+    for (k = 0; k < 7; k++) {
+      hi = MX.seg(t, R[k] - 160, R[k]) * (1 - MX.seg(t, HIEND[k], HIEND[k] + 220));
+      done = MX.seg(t, DONE[k], DONE[k] + 170);
+      g.hi[k].style.opacity = hi.toFixed(2);
+      g.numHi[k].style.opacity = hi.toFixed(2);
+      g.act[k].style.opacity = (hi * (1 - done)).toFixed(2);
+      g.check[k].style.opacity = done.toFixed(2);
+      g.pend[k].style.opacity = ((1 - hi) * (1 - done)).toFixed(2);
+      if (k === 4) {
+        ac = MX.seg(t, R[k] + 120, R[k] + 240) * (1 - MX.seg(t, 6220, 6340));
+        wc = MX.seg(t, 6220, 6340) * (1 - MX.seg(t, 6780, 6900));
+        dc = MX.seg(t, 6780, 6900);
+        g.warnChip.style.opacity = wc.toFixed(2);
+      } else {
+        ac = MX.seg(t, R[k] + 120, R[k] + 240) * (1 - MX.seg(t, DONE[k], DONE[k] + 110));
+        dc = done;
+      }
+      g.actChip[k].style.opacity = ac.toFixed(2);
+      g.doneChip[k].style.opacity = dc.toFixed(2);
+    }
+
+
+    for (k = 0; k < 7; k++) {
+      launch = k === 6 ? R[k] - 80 : R[k] - TOK_LEAD;
+      for (j = 0; j < 3; j++) {
+        d = t - (launch + j * TOK_GAP);
+        if (d >= 0 && d < TOK_T) {
+          q = d / TOK_T; p = MX.along(g.srcPathM[k], sm(q));
+          o = Math.min(1, d / 60, (TOK_T - d) / 70);
+          putTok(g.tokens[k][j], p, o);
+        } else putTok(g.tokens[k][j], null, 0);
+      }
+    }
+
+
+    var qActive = MX.seg(t, R[4] - 160, R[4] + 100) * (1 - MX.seg(t, HIEND[4], HIEND[4] + 260));
+    var qCite = MX.seg(t, QUOTE_AT[0] - 120, QUOTE_AT[0]) * (1 - MX.seg(t, BACK_AT[1], BACK_AT[1] + 500));
+    var qHit = MX.seg(t, BACK_AT[1] - 60, BACK_AT[1] + 100) * (1 - MX.seg(t, BACK_AT[1] + 100, BACK_AT[1] + 650));
+    g.quoteBg.style.opacity = Math.max(0.35, 0.7 * qActive, qCite, qHit).toFixed(2);
+    g.quoteBar.style.opacity = Math.max(0.45, 0.85 * qActive, qCite, qHit).toFixed(2);
+    g.quoteHi.style.opacity = Math.max(0.55 * qActive, 0.9 * qCite, qHit).toFixed(2);
+    var hot = Math.max(qActive, qCite);
+    g.tagHot.style.opacity = hot.toFixed(2);
+    g.tagNeutral.style.opacity = (1 - hot).toFixed(2);
+    g.citeDash.setAttribute('class', 'ret-dash' + (t > R[4] - 100 && t < BACK_AT[1] + 700 ? ' on' : ''));
+
+    dur = QUOTE_AT[1] - QUOTE_AT[0]; d = t - QUOTE_AT[0];
+    if (d >= 0 && d < dur) {
+      q = d / dur; p = MX.along(g.citePathM, sm(q));
+      o = Math.min(1, d / 70, (dur - d) / 150);
+      g.citeTok.setAttribute('transform', 'translate(' + (p.x - 12).toFixed(1) + ' ' + (p.y - 7).toFixed(1) + ')');
+      g.citeTok.style.opacity = o.toFixed(2);
+    } else g.citeTok.style.opacity = '0';
+
+    dur = BACK_AT[1] - BACK_AT[0]; d = t - BACK_AT[0];
+    if (d >= 0 && d < dur) {
+      q = d / dur; p = MX.along(g.backPathM, 1 - sm(q));
+      o = Math.min(1, d / 70, (dur - d) / 90);
+      g.backTok.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      g.backTok.style.opacity = o.toFixed(2);
+    } else g.backTok.style.opacity = '0';
+
+
+    for (j = 0; j < 3; j++) {
+      d = t - (R[6] - 80 + j * TOK_GAP);
+      if (d >= 0 && d < TOK_T) {
+        q = d / TOK_T; p = MX.along(g.bookPathM, sm(q));
+        o = Math.min(1, d / 60, (TOK_T - d) / 70);
+        putTok(g.bookTok[j], p, o);
+      } else putTok(g.bookTok[j], null, 0);
+    }
+    for (j = 0; j < 3; j++) {
+      q = E.out(MX.seg(t, BOOK_AT[0] + j * 90, BOOK_AT[1] + j * 90));
+      g.bkLines[j].setAttribute('width', (g.bkW[j] * q).toFixed(2));
+    }
+    q = MX.seg(t, STAMP_AT[0], STAMP_AT[1]);
+    g.stamp.style.opacity = E.out(q).toFixed(2);
+    g.stamp.setAttribute('transform', 'translate(0 ' + ((1 - E.out(q)) * 4).toFixed(2) + ')');
+
+    var chipAOn = MX.seg(t, DONE[1], DONE[1] + 220);
+    var chipBOn = MX.seg(t, 6850, 7000);
+    g.chipA.style.opacity = (0.25 + 0.75 * chipAOn).toFixed(2);
+    g.chipB.style.opacity = (0.25 * (1 - chipBOn)).toFixed(2);
+    g.chipBHot.style.opacity = chipBOn.toFixed(2);
+  }
+
+  MX.mount(root, { duration: END, hold: HOLD, setup: setup, render: render });
+})();
+};
+
+
+(function () {
+  var host = document.getElementById('figure-host');
+  function showFigure() {
+    var key = decodeURIComponent(window.location.hash.slice(1));
+    if (!figureScripts[key]) key = new URLSearchParams(window.location.search).get('figure') || 'tender';
+    if (!figureScripts[key]) key = 'tender';
+    var old = host.querySelector('.mx');
+    if (old && old.__mx) old.__mx.pause();
+    var tpl = document.getElementById('figure-' + key);
+    host.replaceChildren(tpl.content.cloneNode(true));
+    host.setAttribute('data-current-figure', key);
+    figureScripts[key]();
+  }
+  window.addEventListener('hashchange', showFigure);
+  showFigure();
+})();
+
+</script>
+<script>
+(function () {
+  function reportHeight() {
+    var host = document.getElementById('figure-host');
+    var mx = host && host.querySelector('.mx');
+    if (!mx || !window.parent || window.parent === window) return;
+    var height = Math.ceil(mx.getBoundingClientRect().height);
+    if (height > 0) window.parent.postMessage({ type: 'draftender-tender-demo-height', height: height }, '*');
+  }
+  var host = document.getElementById('figure-host');
+  if ('ResizeObserver' in window && host) new ResizeObserver(reportHeight).observe(host);
+  window.addEventListener('resize', reportHeight);
+  window.addEventListener('load', reportHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reportHeight);
+  setTimeout(reportHeight, 120);
+  setTimeout(reportHeight, 600);
+})();
+</script>
+</body>
+</html>

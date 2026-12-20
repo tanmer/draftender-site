@@ -146,6 +146,13 @@ export const contentEn: SiteContent = {
         foot: "Workflow illustration · Seven-stage workflow in active development",
       },
     },
+    demo: {
+      kicker: "Product demo · Tender task animation",
+      title: "Turn a 144-page tender into checkable tasks.",
+      lead: "See how Draftender works through seven task rows: starting from the scoring table on page 76 of a 144-page tender, it extracts 7 interpretation points and 12 requirements, drafts the commercial and technical bids in parallel as source-linked content blocks, and after review passes, assembles and exports the final PDF in tender order. Every requirement is covered, every paragraph traces back to the source, and every step is confirmed by a person.",
+      note: "Sample data · a 144-page tender broken into seven task rows; every requirement traces back to its source and every paragraph is confirmed by a person.",
+      iframeTitle: "Draftender tender task animation: turning a 144-page tender into checkable tasks",
+    },
     pains: {
       kicker: "Why Draftender · Six bottlenecks and data exposure risk",
       title: "Bid work is hard — and exposing core company data makes it riskier.",

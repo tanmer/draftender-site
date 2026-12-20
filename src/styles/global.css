@@ -3044,3 +3044,62 @@ p {
     padding: 10px;
   }
 }
+
+/* Homepage tender-task demo */
+.demo-section {
+  background: var(--form-grey-2);
+}
+.demo-embed-box {
+  container-type: inline-size;
+  width: 100%;
+  margin: 0 auto;
+}
+.demo-frame {
+  display: block;
+  width: 100%;
+  height: 762px;
+  border: 0;
+  background: var(--white);
+}
+@container (min-width: 600px) and (max-width: 763px) {
+  .demo-frame {
+    height: 712px;
+  }
+}
+@container (min-width: 764px) {
+  .demo-frame {
+    height: 439px;
+  }
+}
+@container (max-width: 519px) {
+  .demo-frame {
+    height: 734px;
+  }
+}
+@container (max-width: 379px) {
+  .demo-frame {
+    height: 782px;
+  }
+}
+.demo-note {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .demo-section .section-head {
+    margin-bottom: 16px;
+  }
+  .demo-note {
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .eyebrow {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

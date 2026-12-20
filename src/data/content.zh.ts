@@ -141,6 +141,13 @@ export const contentZh: SiteContent = {
         foot: "流程示意 · 七阶段工作流持续迭代中（in active development）",
       },
     },
+    demo: {
+      kicker: "Product demo · 标书任务动画",
+      title: "一份 144 页招标文件，拆成可核对的任务。",
+      lead: "用七行任务看清 Draftender 的工作方式：从 144 页招标文件的第 76 页评分表出发，拆出 7 条解读与 12 条要求，把商务标、技术标分头写成带来源的内容块，检查通过后按招标顺序组装并导出 PDF。每条要求有覆盖，每段正文能回到原句，每一步由人确认。",
+      note: "示例数据 · 144 页招标文件拆解为七行任务；每条要求可回溯原文，每段正文由人确认。",
+      iframeTitle: "Draftender 标书任务动画：一份 144 页招标文件，拆成可核对的任务",
+    },
     pains: {
       kicker: "Why Draftender · 六个卡点与数据暴露风险",
       title: "标书难，不只难在写；核心资料还怕出内网。",

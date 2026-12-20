@@ -125,6 +125,13 @@ export interface SiteContent {
         foot: string;
       };
     };
+    demo: {
+      kicker: string;
+      title: string;
+      lead: string;
+      note: string;
+      iframeTitle: string;
+    };
     pains: { kicker: string; title: string; intro: string; items: IconText[] };
     workflow: {
       kicker: string;

@@ -1,0 +1,54 @@
+---
+import type { Lang } from "../data/site";
+import { getContent } from "../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const demo = content.home.demo;
+const iframeSrc =
+  lang === "zh"
+    ? "/animations/tender-task/index.html?embed=1"
+    : "/animations/tender-task/en/index.html?embed=1";
+---
+
+<section class="section demo-section" id="product-demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{demo.kicker}</span>
+        <h2 id="demo-title">{demo.title}</h2>
+      </div>
+      <p class="intro">{demo.lead}</p>
+    </div>
+    <div class="demo-embed-box">
+      <iframe
+        class="demo-frame"
+        src={iframeSrc}
+        title={demo.iframeTitle}
+        loading="lazy"
+        scrolling="no"
+      ></iframe>
+    </div>
+    <p class="demo-note">{demo.note}</p>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (!data || data.type !== "draftender-tender-demo-height") return;
+      var height = Number(data.height);
+      if (!isFinite(height) || height < 100 || height > 2000) return;
+      var frames = document.querySelectorAll("iframe.demo-frame");
+      for (var i = 0; i < frames.length; i++) {
+        if (frames[i].contentWindow === event.source) {
+          frames[i].style.height = Math.ceil(height) + "px";
+        }
+      }
+    });
+  })();
+</script>

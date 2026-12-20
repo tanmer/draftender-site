@@ -2,6 +2,7 @@
 import Icon from "../Icon.astro";
 import CtaBand from "../CtaBand.astro";
 import StageRegister from "../StageRegister.astro";
+import TenderTaskDemo from "../TenderTaskDemo.astro";
 import { site, pathFor } from "../../data/site";
 import type { Lang } from "../../data/site";
 import { sheet } from "../../data/sheet";
@@ -67,6 +68,8 @@ const copy = sheet[lang];
     </div>
   </div>
 </section>
+
+<TenderTaskDemo lang={lang} />
 
 <section class="section">
   <div class="wrap">
