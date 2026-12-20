@@ -1,0 +1,93 @@
+---
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import { site } from "../../data/site";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const legal = content.legal;
+const copy = sheet[lang];
+const meta = copy.pageMeta.legal;
+const controllerLine = site.contact.companyName
+  ? legal.controllerTemplate.replace("{company}", site.contact.companyName)
+  : legal.controllerFallback;
+const controllerShort =
+  site.contact.companyName ||
+  (lang === "zh" ? "Draftender 团队（hello@draftender.com）" : "the Draftender team (hello@draftender.com)");
+const legalTable = {
+  ...copy.aside.legal,
+  rows: copy.aside.legal.rows.map((row) => row.map((cell) => cell.replace("{operator}", controllerShort))),
+};
+const blocks = [legal.privacy, legal.terms];
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={legal.hero.kicker}
+  title={legal.hero.title}
+  lead={legal.hero.lead}
+  statusLine={content.brand.statusLine}
+>
+  <SpecTable slot="aside" table={legalTable} />
+</SheetHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="legal-layout">
+      <aside class="legal-toc" aria-label={content.ui.onThisPage}>
+        <h2>{content.ui.onThisPage}</h2>
+        <ol>
+          {
+            blocks.map((block) => (
+              <li>
+                <a href={`#${block.id}`}>{block.title}</a>
+                <div class="toc-sub">
+                  {block.sections.map((section, index) => (
+                    <a href={`#${block.id}-${index + 1}`}>{section.title}</a>
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+
+      <div class="legal-content">
+        <p class="legal-meta">{legal.hero.updatedLabel}{lang === "zh" ? "：" : ": "}{legal.hero.updatedDate}</p>
+        {
+          blocks.map((block) => (
+            <section class="legal-block" id={block.id}>
+              <h2>{block.title}</h2>
+              {block.intro && <p class="legal-intro">{block.intro}</p>}
+              {block.id === legal.privacy.id && (
+                <div class="controller-box">
+                  <strong>{legal.controllerLabel}</strong> {controllerLine}
+                </div>
+              )}
+              {block.sections.map((section, index) => (
+                <div class="legal-section" id={`${block.id}-${index + 1}`}>
+                  <h3>{section.title}</h3>
+                  {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+                  {section.bullets && (
+                    <ul>
+                      {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </section>
+          ))
+        }
+        <p class="legal-trademark">{content.ui.footerTrademarkNote}</p>
+      </div>
+    </div>
+  </div>
+</section>

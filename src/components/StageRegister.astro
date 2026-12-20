@@ -1,0 +1,42 @@
+---
+import { getContent } from "../lib/content";
+import { sheet } from "../data/sheet";
+import type { Lang } from "../data/site";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const copy = sheet[lang].register;
+const steps = content.home.hero.card.steps;
+const phases = content.product.workflow.stages;
+---
+
+<div class="register-head">
+  <strong>{copy.title}</strong>
+  <span class="register-tag">{copy.tag}</span>
+</div>
+<table class="register-table">
+  <thead>
+    <tr>
+      {copy.columns.map((column) => <th>{column}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      steps.map((step, index) => (
+        <tr class:list={[index === 2 && "current"]}>
+          <td class="rnum">{step.num}</td>
+          <td class="rname">{step.name}</td>
+          <td class="rout">{step.out}</td>
+          <td class="rphase">{phases[index]?.phase ?? ""}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+<div class="register-foot">
+  <span>{copy.footLeft}</span>
+  <span>{copy.footRight}</span>
+</div>

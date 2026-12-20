@@ -1,0 +1,136 @@
+---
+import Icon from "../Icon.astro";
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import { site, pathFor } from "../../data/site";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const contact = content.contact;
+const copy = sheet[lang];
+const meta = copy.pageMeta.contact;
+const legalPrivacyHref = `${pathFor(lang, "legal")}#privacy`;
+const contactRows: [string, string][] = [...copy.aside.contact.rows];
+if (site.contact.wechatQr) {
+  contactRows.push([
+    content.ui.wechatLabel,
+    lang === "zh" ? "二维码（扫码添加咨询）" : "QR code (scan to add us)",
+  ]);
+}
+if (site.contact.companyName) {
+  contactRows.push([content.ui.companyLabel, site.contact.companyName]);
+}
+const contactTable = { ...copy.aside.contact, rows: contactRows };
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={contact.hero.kicker}
+  title={contact.hero.title}
+  lead={contact.hero.lead}
+  statusLine={contact.hero.statusLine}
+>
+  <SpecTable slot="aside" table={contactTable} />
+</SheetHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{contact.hero.kicker}</span>
+        <h2>{contact.channels.title}</h2>
+      </div>
+      <p class="intro">{contact.channels.intro}</p>
+    </div>
+
+    <div class="channel-grid">
+      <article class="channel-card">
+        <div class="channel-card-top">
+          <div class="icon-tile"><Icon name="mail" /></div>
+          <span class="channel-index">01</span>
+        </div>
+        <h3>{contact.email.title}</h3>
+        <p>{contact.email.body}</p>
+        <div class="channel-action">
+          <a class="btn-b-primary" href={`mailto:${site.contact.email}`}>
+            {contact.email.buttonLabel} →
+          </a>
+          <a class="email-address" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        </div>
+      </article>
+
+      {
+        site.contact.wechatQr && (
+          <article class="channel-card channel-card--wechat">
+            <div class="channel-card-top">
+              <div class="icon-tile"><Icon name="chat" /></div>
+              <span class="channel-index">02</span>
+            </div>
+            <h3>{contact.wechat.title}</h3>
+            <p>{contact.wechat.body}</p>
+            <div class="wechat-qr-box">
+              <img
+                src={site.contact.wechatQr}
+                alt={contact.wechat.alt}
+                width="396"
+                height="396"
+                decoding="async"
+              />
+            </div>
+            <p class="wechat-scan">{contact.wechat.scanLabel}</p>
+          </article>
+        )
+      }
+
+      {
+        site.contact.phoneSvg && (
+          <article class="channel-card channel-card--phone">
+            <div class="channel-card-top">
+              <div class="icon-tile"><Icon name="phone" /></div>
+              <span class="channel-index">03</span>
+            </div>
+            <h3>{content.ui.phoneLabel}</h3>
+            <p>{contact.phone.caption}</p>
+            <div class="phone-graphic">
+              <img
+                class="phone-svg"
+                src={site.contact.phoneSvg}
+                alt={content.ui.phoneLabel}
+                width="260"
+                height="36"
+                decoding="async"
+              />
+            </div>
+          </article>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="contact-info-grid">
+      <div class="info-card">
+        <h2>{contact.include.title}</h2>
+        <p>{contact.include.body}</p>
+        <ul class="tidy-list">
+          {contact.include.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>{contact.privacy.title}</h2>
+        <p>{contact.privacy.body}</p>
+        <a class="text-link" href={legalPrivacyHref}>{contact.privacy.linkLabel} →</a>
+      </div>
+    </div>
+  </div>
+</section>

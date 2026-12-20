@@ -1,0 +1,160 @@
+---
+import Icon from "../Icon.astro";
+import CtaBand from "../CtaBand.astro";
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const product = content.product;
+const copy = sheet[lang];
+const meta = copy.pageMeta.product;
+const outputLabel = lang === "zh" ? "产出：" : "Output: ";
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={product.hero.kicker}
+  title={product.hero.title}
+  lead={product.hero.lead}
+  statusLine={product.hero.statusLine}
+>
+  <SpecTable slot="aside" table={copy.aside.product} />
+</SheetHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{product.workflow.kicker}</span>
+        <h2>{product.workflow.title}</h2>
+      </div>
+      <p class="intro">{product.workflow.intro}</p>
+    </div>
+    <div class="phase-strip">
+      {product.workflow.phases.map((phase) => <span>{phase}</span>)}
+    </div>
+    <div class="stage-detail-list">
+      {
+        product.workflow.stages.map((stage) => (
+          <article class="stage-detail" id={`stage-${stage.num}`}>
+            <div class="stage-side">
+              <span class="stage-big-num">{stage.num}</span>
+              <span class="stage-phase">{stage.phase}</span>
+            </div>
+            <div>
+              <h3>{stage.name}</h3>
+              <p class="stage-summary">{stage.summary}</p>
+              <ul class="stage-actions">
+                {stage.actions.map((action) => <li>{action}</li>)}
+              </ul>
+              <div class="stage-output">
+                <strong>{outputLabel}</strong>
+                {stage.output}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="workflow-note">{product.workflow.note}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{product.highlights.kicker}</span>
+        <h2>{product.highlights.title}</h2>
+      </div>
+      <p class="intro">{product.highlights.intro}</p>
+    </div>
+    <div class="grid-3">
+      {
+        product.highlights.items.map((item) => (
+          <article class="card card--flat">
+            <div class="icon-tile">
+              <Icon name={item.icon} />
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{product.roles.kicker}</span>
+        <h2>{product.roles.title}</h2>
+      </div>
+      <p class="intro">{product.roles.intro}</p>
+    </div>
+    <div class="grid-4">
+      {
+        product.roles.items.map((item) => (
+          <article class="card card--flat">
+            <div class="icon-tile">
+              <Icon name={item.icon} />
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{product.scenarios.kicker}</span>
+        <h2>{product.scenarios.title}</h2>
+      </div>
+      <p class="intro">{product.scenarios.intro}</p>
+    </div>
+    <div class="grid-3">
+      {
+        product.scenarios.items.map((item) => (
+          <article class="card card--flat">
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <ul class="scenario-points">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head section-head--stack">
+      <span class="eyebrow">{product.boundaries.kicker}</span>
+      <h2>{product.boundaries.title}</h2>
+      <p class="intro">{product.boundaries.intro}</p>
+    </div>
+    <ul class="boundary-list">
+      {product.boundaries.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<CtaBand cta={product.cta} lang={lang} />

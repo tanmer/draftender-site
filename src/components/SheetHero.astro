@@ -1,0 +1,48 @@
+---
+import { site } from "../data/site";
+import type { Lang } from "../data/site";
+import { sheet } from "../data/sheet";
+
+interface Props {
+  lang: Lang;
+  form: string;
+  cells: [string, string];
+  kicker: string;
+  title: string;
+  titleHtml?: string;
+  lead: string;
+  statusLine: string;
+}
+const { lang, form, cells, kicker, title, titleHtml, lead, statusLine } = Astro.props;
+const copy = sheet[lang];
+---
+
+<section class="sheet-hero page-sheet-hero">
+  <div class="wrap">
+    <div class="form-meta-row">
+      <span><strong>{form}</strong></span>
+      <span>{cells[0]}</span>
+      <span>{cells[1]}</span>
+      <span><strong>STATUS: AVAILABLE</strong></span>
+    </div>
+    <div class="cover-grid page-cover-grid">
+      <div class="cover-left">
+        <div class="cover-kicker"><span class="square"></span>{kicker}</div>
+        <h1 class="page-title-b" set:html={titleHtml ?? title} />
+        <p class="lead-b">{lead}</p>
+        <div class="actions-b">
+          <a class="btn-b-primary" href={`mailto:${site.contact.email}`}>{copy.drawer.ctaPrimary} →</a>
+          <span class="status-b"><i></i>{statusLine}</span>
+        </div>
+      </div>
+      <aside class="cover-right">
+        <slot name="aside" />
+        <div class="seal-box">
+          <span class="seal-label">{copy.seal.label}</span>
+          <strong>{copy.seal.title}</strong>
+          <small>{copy.seal.sub}</small>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

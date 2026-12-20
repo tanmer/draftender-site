@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import HomePage from "../components/pages/HomePage.astro";
+import ProductPage from "../components/pages/ProductPage.astro";
+import GlossaryPage from "../components/pages/GlossaryPage.astro";
+import FaqPage from "../components/pages/FaqPage.astro";
+import AboutPage from "../components/pages/AboutPage.astro";
+import ContactPage from "../components/pages/ContactPage.astro";
+import LegalPage from "../components/pages/LegalPage.astro";
+import { pathFor, pageKeys } from "../data/site";
+import type { Lang, PageKey } from "../data/site";
+
+const pages: Record<PageKey, any> = {
+  home: HomePage,
+  product: ProductPage,
+  glossary: GlossaryPage,
+  faq: FaqPage,
+  about: AboutPage,
+  contact: ContactPage,
+  legal: LegalPage,
+};
+
+export function getStaticPaths() {
+  const entries: {
+    params: { slug: string | undefined };
+    props: { lang: Lang; pageKey: PageKey };
+  }[] = [];
+  for (const lang of ["zh", "en"] as Lang[]) {
+    for (const key of pageKeys) {
+      const fullPath = pathFor(lang, key);
+      const slug = fullPath === "/" ? undefined : fullPath.replace(/^\/|\/$/g, "");
+      entries.push({ params: { slug }, props: { lang, pageKey: key } });
+    }
+  }
+  return entries;
+}
+
+const { lang, pageKey } = Astro.props;
+const Page = pages[pageKey];
+---
+
+<Base lang={lang} pageKey={pageKey}>
+  <Page lang={lang} />
+</Base>

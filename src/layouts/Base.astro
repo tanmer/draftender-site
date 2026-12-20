@@ -1,0 +1,220 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import { site, pathFor, urlFor, llmsPathFor, markdownPathFor } from "../data/site";
+import type { Lang, PageKey } from "../data/site";
+import { getContent } from "../lib/content";
+import { buildJsonLd } from "../lib/seo";
+import type { FooterLink } from "../data/types";
+
+interface Props {
+  lang: Lang;
+  pageKey: PageKey;
+}
+const { lang, pageKey } = Astro.props;
+const content = getContent(lang);
+const meta = content.meta[pageKey];
+const canonical = urlFor(lang, pageKey);
+const zhUrl = urlFor("zh", pageKey);
+const enUrl = urlFor("en", pageKey);
+const jsonLd = buildJsonLd(lang, pageKey);
+const ogLocale = lang === "zh" ? "zh_CN" : "en_US";
+const ogLocaleAlt = lang === "zh" ? "en_US" : "zh_CN";
+const ogAlt =
+  lang === "zh" ? "Draftender — AI 招投标响应工作台" : "Draftender — AI tender-response workspace";
+const ogImage = `${site.url}/og/draftender-og.png`;
+const llmsHref = llmsPathFor(lang);
+const markdownHref = markdownPathFor(lang);
+const brandSubtitle = `Draftender — ${content.brand.subtitle}`;
+
+function footerHref(link: FooterLink): string {
+  if (link.mailto) return `mailto:${site.contact.email}`;
+  if (link.key) {
+    const base = pathFor(lang, link.key);
+    return link.anchor ? `${base}#${link.anchor}` : base;
+  }
+  return link.href ?? "#";
+}
+---
+
+<!doctype html>
+<html lang={content.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="alternate" type="text/plain" href={llmsHref} title="llms.txt" />
+    <link rel="alternate" type="text/markdown" href={markdownHref} title="Markdown" />
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+    <meta name="theme-color" content="#111213" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Draftender" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+    <meta property="og:site_name" content="Draftender" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href={`${site.url}/sitemap.xml`} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        try {
+          var KEY = "draftender-lang-choice";
+          var path = location.pathname;
+          if (path !== "/" && path !== "/en/") return;
+          var saved = localStorage.getItem(KEY);
+          if (saved) return;
+          var ua = navigator.userAgent || "";
+          if (
+            /bot|crawler|spider|crawl|googlebot|bingbot|baiduspider|yandex|duckduckbot|slurp|facebookexternalhit|twitterbot|linkedinbot|applebot|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|bytespider|ccbot|semrush|ahrefs/i.test(
+              ua
+            )
+          )
+            return;
+          var list =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || "zh-CN"];
+          var first = String(list[0] || "zh-CN");
+          if (/^en(?:-|$)/i.test(first) && path === "/") {
+            location.replace("/en/" + location.search + location.hash);
+          } else if (/^zh(?:-|$)/i.test(first) && path === "/en/") {
+            location.replace("/" + location.search + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{content.ui.skip}</a>
+
+    <header class="masthead">
+      <div class="masthead-in">
+        <a class="brand" href={pathFor(lang, "home")} aria-label="Draftender">
+          <Logo />
+          <span class="brand-text">
+            <span class="brand-word">Draftender</span>
+            <span class="brand-sub">{brandSubtitle}</span>
+          </span>
+        </a>
+        <div class="masthead-meta">
+          <span class="masthead-status">{content.brand.statusShort}</span>
+          <div class="lang-switch" role="group" aria-label={content.ui.langSwitchAria}>
+            <a
+              href={pathFor("zh", pageKey)}
+              hreflang="zh-CN"
+              lang="zh-CN"
+              class={lang === "zh" ? "is-active" : undefined}
+              aria-current={lang === "zh" ? "true" : undefined}
+              data-lang-switch="zh">{content.ui.langZh}</a
+            >
+            <a
+              href={pathFor("en", pageKey)}
+              hreflang="en"
+              lang="en"
+              class={lang === "en" ? "is-active" : undefined}
+              aria-current={lang === "en" ? "true" : undefined}
+              data-lang-switch="en">{content.ui.langEn}</a
+            >
+          </div>
+          <a class="btn-b-primary btn-b-sm header-cta" href={`mailto:${site.contact.email}`}>
+            {content.ui.headerCta} →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-strip" aria-label={content.ui.mainNavAria}>
+      <div class="wrap nav-strip-in">
+        {
+          content.nav.map((item, index) => (
+            <a
+              class="nav-cell"
+              href={pathFor(lang, item.key)}
+              aria-current={item.key === pageKey ? "page" : undefined}
+            >
+              <span class="nav-num">{String(index + 1).padStart(2, "0")}</span>
+              <span class="nav-label">{item.label}</span>
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a class="brand" href={pathFor(lang, "home")} aria-label="Draftender">
+                <Logo />
+                <span class="brand-text">
+                  <span class="brand-word">Draftender</span>
+                  <span class="brand-sub">{brandSubtitle}</span>
+                </span>
+              </a>
+              <p class="footer-blurb">{content.ui.footerBlurb}</p>
+            </div>
+            {
+              content.ui.footerColumns.map((column) => (
+                <div class="footer-col">
+                  <h3>{column.title}</h3>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li>
+                        <a href={footerHref(link)}>{link.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="footer-bottom">
+          <p>{content.ui.footerCopyright}</p>
+          {site.contact.companyName && (
+            <p class="footer-operator">
+              {content.ui.companyLabel}{lang === "zh" ? "：" : ": "}{site.contact.companyName}
+            </p>
+          )}
+          <p>{content.ui.footerTrademarkNote}</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var link = target.closest("[data-lang-switch]");
+        if (!link) return;
+        try {
+          localStorage.setItem("draftender-lang-choice", link.getAttribute("data-lang-switch") || "");
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

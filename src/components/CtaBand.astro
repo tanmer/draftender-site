@@ -1,0 +1,31 @@
+---
+import { site, pathFor } from "../data/site";
+import type { Lang } from "../data/site";
+import type { CtaBlock } from "../data/types";
+
+interface Props {
+  cta: CtaBlock;
+  lang: Lang;
+}
+const { cta, lang } = Astro.props;
+---
+
+<section class="section section--cta">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="cta-copy">
+        <span class="eyebrow">{cta.kicker}</span>
+        <h2>{cta.title}</h2>
+        <p>{cta.body}</p>
+        <p class="cta-status"><i></i>{cta.statusLine}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-b-primary" href={`mailto:${site.contact.email}`}>{cta.primaryLabel} →</a>
+        <a class="btn-b-secondary btn-b-secondary--dark" href={pathFor(lang, "contact")}>
+          {cta.secondaryLabel}
+        </a>
+        <span class="cta-email">{site.contact.email}</span>
+      </div>
+    </div>
+  </div>
+</section>

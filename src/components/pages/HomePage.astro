@@ -1,0 +1,167 @@
+---
+import Icon from "../Icon.astro";
+import CtaBand from "../CtaBand.astro";
+import StageRegister from "../StageRegister.astro";
+import { site, pathFor } from "../../data/site";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const home = content.home;
+const copy = sheet[lang];
+---
+
+<section class="sheet-hero home-sheet-hero">
+  <div class="wrap">
+    <div class="form-meta-row">
+      <span><strong>{copy.formMeta[0]}</strong></span>
+      <span>{copy.formMeta[1]}</span>
+      <span>{copy.formMeta[2]}</span>
+      <span><strong>{copy.formMeta[3]}</strong></span>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="cover-kicker"><span class="square"></span>{home.hero.kicker}</div>
+        <h1 class="home-title-b" set:html={home.hero.titleHtml} />
+        <p class="lead-b" set:html={home.hero.leadHtml} />
+        <div class="actions-b">
+          <a class="btn-b-primary" href={`mailto:${site.contact.email}`}>{home.hero.primaryLabel} →</a>
+          <a class="btn-b-secondary" href={pathFor(lang, "product")}>{home.hero.secondaryLabel}</a>
+          <span class="status-b"><i></i>{home.hero.statusLine}</span>
+        </div>
+        <div class="cover-note-row">
+          {
+            copy.notes.map((note) => (
+              <span><b>{note.label}</b>{note.value}</span>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="cover-right" aria-label={copy.register.title}>
+        <StageRegister lang={lang} />
+        <div class="seal-box">
+          <span class="seal-label">{copy.seal.label}</span>
+          <strong>{copy.seal.title}</strong>
+          <small>{copy.seal.sub}</small>
+        </div>
+      </aside>
+    </div>
+
+    <div class="fileflow" aria-label="真实工作对象流转示意">
+      {
+        copy.fileflow.map((cell) => (
+          <div class="flow-cell">
+            <div class="fnum"><span>{cell.num}</span><span>{cell.tag}</span></div>
+            <strong>{cell.title}</strong>
+            <p>{cell.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{home.pains.kicker}</span>
+        <h2>{home.pains.title}</h2>
+      </div>
+      <p class="intro">{home.pains.intro}</p>
+    </div>
+    <div class="grid-3">
+      {
+        home.pains.items.map((item, index) => (
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-tile">
+                <Icon name={item.icon} />
+              </div>
+              <span class="card-index">{String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{home.workflow.kicker}</span>
+        <h2>{home.workflow.title}</h2>
+      </div>
+      <p class="intro">{home.workflow.intro}</p>
+    </div>
+    <div class="phase-strip">
+      {
+        home.workflow.phases.map((phase) => (
+          <span>{phase}</span>
+        ))
+      }
+    </div>
+    <div class="section-foot">
+      <p>{home.workflow.note}</p>
+      <a class="text-link" href={pathFor(lang, "product")}>{home.workflow.linkLabel} →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{home.principles.kicker}</span>
+        <h2>{home.principles.title}</h2>
+      </div>
+      <p class="intro">{home.principles.intro}</p>
+    </div>
+    <div class="grid-4">
+      {
+        home.principles.items.map((item) => (
+          <article class="principle">
+            <span class="num">{item.num}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="origin">
+      <div>
+        <span class="eyebrow">{home.origin.kicker}</span>
+        <p class="wordplay" aria-label="Draftender = draft + tender, sharing one t">
+          draf<span class="t">t</span>ender
+        </p>
+        <div class="wordplay-labels" aria-hidden="true">
+          <span>draft</span><span>shared t</span><span>tender</span>
+        </div>
+        <p class="local-line">{home.origin.local}</p>
+      </div>
+      <div>
+        <p class="exact">“{home.origin.exact}”</p>
+        <p class="body">{home.origin.body}</p>
+        <a class="text-link" href={pathFor(lang, "about")}>{home.origin.linkLabel} →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<CtaBand cta={home.cta} lang={lang} />

@@ -1,0 +1,48 @@
+---
+import CtaBand from "../CtaBand.astro";
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const glossary = content.glossary;
+const copy = sheet[lang];
+const meta = copy.pageMeta.glossary;
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={glossary.hero.kicker}
+  title={glossary.hero.title}
+  lead={glossary.hero.lead}
+  statusLine={glossary.hero.statusLine}
+>
+  <SpecTable slot="aside" table={copy.aside.glossary} />
+</SheetHero>
+
+<section class="section">
+  <div class="wrap">
+    <p class="glossary-note">{glossary.note}</p>
+    <div class="glossary-grid">
+      {
+        glossary.terms.map((term) => (
+          <article class="term-card">
+            <h3 id={term.id}>{term.term}</h3>
+            {term.alt && <span class="term-alt">{term.alt}</span>}
+            <p>{term.definition}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand cta={glossary.cta} lang={lang} />

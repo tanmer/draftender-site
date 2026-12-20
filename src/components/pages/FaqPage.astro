@@ -1,0 +1,49 @@
+---
+import CtaBand from "../CtaBand.astro";
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const faq = content.faq;
+const copy = sheet[lang];
+const meta = copy.pageMeta.faq;
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={faq.hero.kicker}
+  title={faq.hero.title}
+  lead={faq.hero.lead}
+  statusLine={faq.hero.statusLine}
+>
+  <SpecTable slot="aside" table={copy.aside.faq} />
+</SheetHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="faq-list">
+      {
+        faq.items.map((item, index) => (
+          <article class="faq-item" id={item.id}>
+            <span class="faq-num">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h2 class="faq-q">{item.q}</h2>
+              <p class="faq-a">{item.a}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<CtaBand cta={faq.cta} lang={lang} />

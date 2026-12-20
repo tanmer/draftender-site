@@ -1,0 +1,29 @@
+---
+import type { SheetSpecTable } from "../data/sheet";
+
+interface Props {
+  table: SheetSpecTable;
+}
+const { table } = Astro.props;
+---
+
+<div class="register-head">
+  <strong>{table.title}</strong>
+  <span class="register-tag">{table.tag}</span>
+</div>
+<table class="register-table spec-table">
+  <thead>
+    <tr>
+      {table.columns.map((column) => <th>{column}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      table.rows.map((row) => (
+        <tr>
+          {row.map((cell) => <td>{cell}</td>)}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

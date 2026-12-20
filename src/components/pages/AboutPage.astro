@@ -1,0 +1,124 @@
+---
+import Icon from "../Icon.astro";
+import CtaBand from "../CtaBand.astro";
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import { site } from "../../data/site";
+import type { Lang } from "../../data/site";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const content = getContent(lang);
+const about = content.about;
+const copy = sheet[lang];
+const meta = copy.pageMeta.about;
+const operatorName = site.contact.companyName || (lang === "zh" ? "Draftender 团队" : "the Draftender team");
+const aboutTable = {
+  ...copy.aside.about,
+  rows: copy.aside.about.rows.map((row) => row.map((cell) => cell.replace("{operator}", operatorName))),
+};
+const operatorLine = site.contact.companyName
+  ? about.operator.withCompany.replace("{company}", site.contact.companyName)
+  : about.operator.fallback;
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={about.hero.kicker}
+  title={about.hero.title}
+  titleHtml={lang === "zh" ? "让每一份招标文件，<br>都被认真读懂。" : about.hero.title}
+  lead={about.hero.lead}
+  statusLine={about.hero.statusLine}
+>
+  <SpecTable slot="aside" table={aboutTable} />
+</SheetHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head section-head--stack">
+      <span class="eyebrow">{about.story.kicker}</span>
+      <h2>{about.story.title}</h2>
+    </div>
+    <div class="about-story">
+      {about.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="about-origin">
+      <span class="eyebrow">{about.origin.kicker}</span>
+      <h2>{about.origin.title}</h2>
+      <div class="about-origin-layout">
+        <div>
+          <p class="wordplay" aria-label="Draftender = draft + tender, sharing one t">
+            draf<span class="t">t</span>ender
+          </p>
+          <div class="wordplay-labels" aria-hidden="true">
+            <span>draft</span><span>shared t</span><span>tender</span>
+          </div>
+          <p class="local-line">{about.origin.local}</p>
+        </div>
+        <div>
+          <p class="exact">“{about.origin.exact}”</p>
+          {about.origin.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <div class="origin-points">
+        {
+          about.origin.points.map((point) => (
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{about.beliefs.kicker}</span>
+        <h2>{about.beliefs.title}</h2>
+      </div>
+      <p class="intro">{about.beliefs.intro}</p>
+    </div>
+    <div class="grid-4">
+      {
+        about.beliefs.items.map((item) => (
+          <article class="card card--flat">
+            <div class="icon-tile">
+              <Icon name={item.icon} />
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="info-card">
+      <span class="eyebrow">{about.operator.kicker}</span>
+      <h2 class="operator-heading">{about.operator.title}</h2>
+      <p class="operator-line">{operatorLine}</p>
+      <p>{about.operator.body}</p>
+    </div>
+  </div>
+</section>
+
+<CtaBand cta={about.cta} lang={lang} />
