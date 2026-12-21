@@ -182,7 +182,7 @@ export function buildLlmsTxt(lang: Lang): string {
       : "When product status, contact details, or page content changes, update this file, index.md, and the matching HTML together. Do not add unverified features, customers, price figures, or release dates.",
     "",
   );
-  lines.push(`${isZh ? "最后更新" : "Last updated"}: 2026-12-20`, "");
+  lines.push(`${isZh ? "最后更新" : "Last updated"}: 2026-12-21`, "");
 
   return lines.join("\n");
 }

@@ -1,0 +1,121 @@
+---
+import CtaBand from "../CtaBand.astro";
+import SheetHero from "../SheetHero.astro";
+import SpecTable from "../SpecTable.astro";
+import { pathFor } from "../../data/site";
+import type { Lang } from "../../data/site";
+import { solutions } from "../../data/solutions";
+import type { SolutionKey } from "../../data/solutions";
+import { sheet } from "../../data/sheet";
+import { getContent } from "../../lib/content";
+
+interface Props {
+  lang: Lang;
+  solutionKey: SolutionKey;
+}
+const { lang, solutionKey } = Astro.props;
+const content = getContent(lang);
+const solution = solutions[lang][solutionKey];
+const copy = sheet[lang];
+const meta = copy.pageMeta[solutionKey];
+const faqAnchor = "faq";
+---
+
+<SheetHero
+  lang={lang}
+  form={meta.form}
+  cells={meta.cells}
+  kicker={solution.kicker}
+  title={solution.title}
+  lead={solution.lead}
+  statusLine={content.brand.statusLine}
+>
+  <SpecTable slot="aside" table={solution.summary} />
+</SheetHero>
+
+{
+  solution.blocks.map((block, index) => (
+    <section class="section solution-block" id={`block-${index + 1}`}>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">{block.kicker}</span>
+            <h2>{block.title}</h2>
+          </div>
+          {block.intro && <p class="intro">{block.intro}</p>}
+        </div>
+        {block.paragraphs && (
+          <div class="solution-prose">
+            {block.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        )}
+        {block.items && (
+          <div class="solution-steps">
+            {block.items.map((item) => (
+              <article class="solution-step">
+                <span class="solution-step-num">{item.num}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        {block.bullets && (
+          <ul class="solution-bullets">
+            {block.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        )}
+        {block.note && <p class="workflow-note">{block.note}</p>}
+      </div>
+    </section>
+  ))
+}
+
+<section class="section solution-related" id="related">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{solution.related.kicker}</span>
+        <h2>{solution.related.title}</h2>
+      </div>
+      <p class="intro">{solution.related.intro}</p>
+    </div>
+    <div class="grid-2 solution-related-grid">
+      {solution.related.links.map((link) => (
+        <a class="card solution-related-card" href={pathFor(lang, link.key)}>
+          <h3>{link.label}</h3>
+          <p>{link.description}</p>
+          <span class="text-link">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section solution-faq" id={faqAnchor}>
+  <div class="wrap">
+    <div class="section-head section-head--stack">
+      <span class="eyebrow">FAQ · {solution.faqsTitle}</span>
+      <h2>{solution.faqsTitle}</h2>
+    </div>
+    <div class="faq-list">
+      {solution.faqs.map((item, index) => (
+        <article class="faq-item" id={`faq-${String(index + 1).padStart(2, "0")}`}>
+          <span class="faq-num">{String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <h3 class="faq-q">{item.q}</h3>
+            <p class="faq-a">{item.a}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBand cta={solution.cta} lang={lang} />

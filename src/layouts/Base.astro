@@ -10,8 +10,9 @@ import type { FooterLink } from "../data/types";
 interface Props {
   lang: Lang;
   pageKey: PageKey;
+  noindex?: boolean;
 }
-const { lang, pageKey } = Astro.props;
+const { lang, pageKey, noindex = false } = Astro.props;
 const content = getContent(lang);
 const meta = content.meta[pageKey];
 const canonical = urlFor(lang, pageKey);
@@ -45,12 +46,18 @@ function footerHref(link: FooterLink): string {
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={zhUrl} />
-    <link rel="alternate" type="text/plain" href={llmsHref} title="llms.txt" />
-    <link rel="alternate" type="text/markdown" href={markdownHref} title="Markdown" />
-    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="x-default" href={zhUrl} />
+          <link rel="alternate" type="text/plain" href={llmsHref} title="llms.txt" />
+          <link rel="alternate" type="text/markdown" href={markdownHref} title="Markdown" />
+        </>
+      )
+    }
+    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large"} />
     <meta name="theme-color" content="#111213" />
     <meta name="color-scheme" content="light" />
     <meta name="author" content="Draftender" />
@@ -115,24 +122,28 @@ function footerHref(link: FooterLink): string {
         </a>
         <div class="masthead-meta">
           <span class="masthead-status">{content.brand.statusShort}</span>
-          <div class="lang-switch" role="group" aria-label={content.ui.langSwitchAria}>
-            <a
-              href={pathFor("zh", pageKey)}
-              hreflang="zh-CN"
-              lang="zh-CN"
-              class={lang === "zh" ? "is-active" : undefined}
-              aria-current={lang === "zh" ? "true" : undefined}
-              data-lang-switch="zh">{content.ui.langZh}</a
-            >
-            <a
-              href={pathFor("en", pageKey)}
-              hreflang="en"
-              lang="en"
-              class={lang === "en" ? "is-active" : undefined}
-              aria-current={lang === "en" ? "true" : undefined}
-              data-lang-switch="en">{content.ui.langEn}</a
-            >
-          </div>
+          {
+            !noindex && (
+              <div class="lang-switch" role="group" aria-label={content.ui.langSwitchAria}>
+                <a
+                  href={pathFor("zh", pageKey)}
+                  hreflang="zh-CN"
+                  lang="zh-CN"
+                  class={lang === "zh" ? "is-active" : undefined}
+                  aria-current={lang === "zh" ? "true" : undefined}
+                  data-lang-switch="zh">{content.ui.langZh}</a
+                >
+                <a
+                  href={pathFor("en", pageKey)}
+                  hreflang="en"
+                  lang="en"
+                  class={lang === "en" ? "is-active" : undefined}
+                  aria-current={lang === "en" ? "true" : undefined}
+                  data-lang-switch="en">{content.ui.langEn}</a
+                >
+              </div>
+            )
+          }
           <a class="btn-b-primary btn-b-sm header-cta" href={`mailto:${site.contact.email}`}>
             {content.ui.headerCta} →
           </a>

@@ -1,6 +1,7 @@
 import { site, urlFor } from "../data/site";
 import type { Lang, PageKey } from "../data/site";
 import { getContent } from "./content";
+import { isSolutionKey, solutions } from "../data/solutions";
 
 export function buildJsonLd(lang: Lang, key: PageKey) {
   const content = getContent(lang);
@@ -84,6 +85,23 @@ export function buildJsonLd(lang: Lang, key: PageKey) {
       inLanguage: content.htmlLang,
       isPartOf: { "@id": websiteId },
       mainEntity: content.faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+
+  if (isSolutionKey(key)) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      url: pageUrl,
+      name: solutions[lang][key].faqsTitle,
+      description: meta.description,
+      inLanguage: content.htmlLang,
+      isPartOf: { "@id": websiteId },
+      mainEntity: solutions[lang][key].faqs.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },

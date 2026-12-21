@@ -8,8 +8,10 @@ import AboutPage from "../components/pages/AboutPage.astro";
 import ContactPage from "../components/pages/ContactPage.astro";
 import LegalPage from "../components/pages/LegalPage.astro";
 import StyleTilePage from "../components/pages/StyleTilePage.astro";
+import SolutionPage from "../components/pages/SolutionPage.astro";
 import { pathFor, pageKeys } from "../data/site";
 import type { Lang, PageKey } from "../data/site";
+import { isSolutionKey } from "../data/solutions";
 
 const pages: Record<PageKey, any> = {
   home: HomePage,
@@ -20,6 +22,10 @@ const pages: Record<PageKey, any> = {
   contact: ContactPage,
   legal: LegalPage,
   "style-tile": StyleTilePage,
+  "solution-ai-bid-writing": SolutionPage,
+  "solution-private-deployment": SolutionPage,
+  "solution-pre-bid-assessment": SolutionPage,
+  share: SolutionPage,
 };
 
 export function getStaticPaths() {
@@ -39,8 +45,9 @@ export function getStaticPaths() {
 
 const { lang, pageKey } = Astro.props;
 const Page = pages[pageKey];
+const solutionKey = isSolutionKey(pageKey) ? pageKey : undefined;
 ---
 
 <Base lang={lang} pageKey={pageKey}>
-  <Page lang={lang} />
+  {solutionKey ? <Page lang={lang} solutionKey={solutionKey} /> : <Page lang={lang} />}
 </Base>

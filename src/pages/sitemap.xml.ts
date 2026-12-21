@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { pageKeys, urlFor } from "../data/site";
 import type { Lang } from "../data/site";
 
-const lastmod = "2026-12-20";
+const lastmod = "2026-12-21";
 
 export const GET: APIRoute = () => {
   const rows: string[] = [];

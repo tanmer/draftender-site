@@ -49,6 +49,26 @@ export const contentZh: SiteContent = {
       description:
         "Draftender 品牌视觉与界面规范 Style Tile：碳黑、纸白与安全琥珀黄的色板来源，字体层级，按钮与状态控件，表面与间距，Lucide 2px 图标规范，以及七阶段登记表与文件流样例。",
     },
+    "solution-ai-bid-writing": {
+      title: "AI 写标书 — 招标文件解读与分章起草可核对 | Draftender",
+      description:
+        "Draftender 的 AI 写标书方案：先把招标文件逐条解读成带原文出处的要求清单，再搭响应大纲、分章起草投标文件、做内部评审并按招标顺序导出定稿。私有化部署，数据不出外网，每一步由人确认。",
+    },
+    "solution-private-deployment": {
+      title: "私有化部署标书方案 — AI 招投标 · 数据不出外网 | Draftender",
+      description:
+        "Draftender 私有化部署标书方案：部署在企业自己的服务器或内网，AI 招投标工作台的数据不出外网，资质、财务、人员、业绩、报价、合同等核心资料留在自己手里。了解部署方式、适合团队与能力边界。",
+    },
+    "solution-pre-bid-assessment": {
+      title: "投前评估与投标工作流 — 先判断能不能投再写标书 | Draftender",
+      description:
+        "Draftender 投前评估与投标工作流：先用资格准入与绝对投标截止等硬门槛判断能不能投，再读招标要求、搭响应大纲、写标书、做内部评审并交付定稿；七阶段人机协同，每一步都有可确认产出。",
+    },
+    share: {
+      title: "分享素材中心 — Draftender 朋友圈卡片与文案",
+      description:
+        "Draftender 分享素材中心：6 张 B 方向朋友圈卡片，提供 1080×1440 PNG、SVG 源文件与朋友圈文案，供团队与伙伴取用。",
+    },
   },
   nav: [
     { label: "首页", key: "home" },
@@ -80,7 +100,11 @@ export const contentZh: SiteContent = {
         links: [
           { label: "常见问题", key: "faq" },
           { label: "关于我们", key: "about" },
+          { label: "AI 写标书方案", key: "solution-ai-bid-writing" },
+          { label: "私有化部署标书方案", key: "solution-private-deployment" },
+          { label: "投前评估与投标工作流", key: "solution-pre-bid-assessment" },
           { label: "品牌视觉规范", key: "style-tile" },
+          { label: "分享素材中心", href: "/share/" },
           { label: "llms.txt（机器可读）", href: "/llms.txt" },
         ],
       },

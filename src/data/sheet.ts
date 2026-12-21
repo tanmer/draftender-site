@@ -108,6 +108,10 @@ const zh: SheetCopy = {
     contact: { form: "FORM 05 · CONTACT", cells: ["购买 / 报价 / 开通", "邮箱主渠道"] },
     legal: { form: "FORM 06 · LEGAL", cells: ["隐私政策 + 使用条款", "最近更新 2026-12-20"] },
     "style-tile": { form: "FORM 07 · STYLE TILE", cells: ["品牌视觉与界面规范", "色彩 / 字体 / 控件 / 图标"] },
+    "solution-ai-bid-writing": { form: "FORM S1 · SOLUTION 01", cells: ["AI 写标书", "招标解读 → 分章起草 → 定稿"] },
+    "solution-private-deployment": { form: "FORM S2 · SOLUTION 02", cells: ["私有化部署标书方案", "数据不出外网"] },
+    "solution-pre-bid-assessment": { form: "FORM S3 · SOLUTION 03", cells: ["投前评估与投标工作流", "先判断能不能投"] },
+    share: { form: "FORM S4 · SHARE KIT", cells: ["分享素材中心", "6 张朋友圈卡片 · 非索引页"] },
   },
   aside: {
     product: {
@@ -254,6 +258,10 @@ const en: SheetCopy = {
     contact: { form: "FORM 05 · CONTACT", cells: ["Purchase / quotes / getting started", "Email is primary"] },
     legal: { form: "FORM 06 · LEGAL", cells: ["Privacy Policy + Terms of Use", "Last updated 2026-12-20"] },
     "style-tile": { form: "FORM 07 · STYLE TILE", cells: ["Brand & UI guidelines", "Color / type / controls / icons"] },
+    "solution-ai-bid-writing": { form: "FORM S1 · SOLUTION 01", cells: ["AI bid writing", "Tender analysis → drafting → final bid"] },
+    "solution-private-deployment": { form: "FORM S2 · SOLUTION 02", cells: ["Private deployment", "Data never leaves your network"] },
+    "solution-pre-bid-assessment": { form: "FORM S3 · SOLUTION 03", cells: ["Pre-bid assessment & workflow", "Decide whether to bid first"] },
+    share: { form: "FORM S4 · SHARE KIT", cells: ["Share card kit", "Six social cards · non-indexed page"] },
   },
   aside: {
     product: {

@@ -1,5 +1,17 @@
 export type Lang = "zh" | "en";
-export type PageKey = "home" | "product" | "glossary" | "faq" | "about" | "contact" | "legal" | "style-tile";
+export type PageKey =
+  | "home"
+  | "product"
+  | "glossary"
+  | "faq"
+  | "about"
+  | "contact"
+  | "legal"
+  | "style-tile"
+  | "solution-ai-bid-writing"
+  | "solution-private-deployment"
+  | "solution-pre-bid-assessment"
+  | "share";
 
 export const site = {
   name: "Draftender",
@@ -21,9 +33,25 @@ export const routes: Record<PageKey, Record<Lang, string>> = {
   contact: { zh: "contact/", en: "en/contact/" },
   legal: { zh: "legal/", en: "en/legal/" },
   "style-tile": { zh: "style-tile/", en: "en/style-tile/" },
+  "solution-ai-bid-writing": { zh: "solutions/ai-bid-writing/", en: "en/solutions/ai-bid-writing/" },
+  "solution-private-deployment": { zh: "solutions/private-deployment/", en: "en/solutions/private-deployment/" },
+  "solution-pre-bid-assessment": { zh: "solutions/pre-bid-assessment/", en: "en/solutions/pre-bid-assessment/" },
+  share: { zh: "share/", en: "en/share/" },
 };
 
-export const pageKeys: PageKey[] = ["home", "product", "glossary", "faq", "about", "contact", "legal", "style-tile"];
+export const pageKeys: PageKey[] = [
+  "home",
+  "product",
+  "solution-ai-bid-writing",
+  "solution-private-deployment",
+  "solution-pre-bid-assessment",
+  "glossary",
+  "faq",
+  "about",
+  "contact",
+  "legal",
+  "style-tile",
+];
 
 export function pathFor(lang: Lang, key: PageKey): string {
   const rel = routes[key][lang];

@@ -49,6 +49,26 @@ export const contentEn: SiteContent = {
       description:
         "Draftender Brand & UI Style Tile: carbon black, paper white, and signal amber palette origins, typography hierarchy, buttons and status controls, surfaces and spacing, Lucide 2px icon guidelines, and examples of the seven-stage register and file flow.",
     },
+    "solution-ai-bid-writing": {
+      title: "AI Bid Writing — Tender Analysis and Source-Linked Drafting | Draftender",
+      description:
+        "Draftender's AI bid writing solution turns a tender document into a requirement list linked to the original text, then builds the response outline, drafts chapter by chapter, runs internal review, and exports the final bid in tender order. On-premise, data never leaves your network, every step confirmed by a person.",
+    },
+    "solution-private-deployment": {
+      title: "Private Deployment for AI Tender Response — On-Premise, Data Stays Inside | Draftender",
+      description:
+        "Draftender private deployment: run the AI tender-response workspace on your own servers or intranet so your data never leaves your network and eligibility, financial, personnel, track-record, pricing, and contract data stays in your hands. See deployment, fit, and boundaries.",
+    },
+    "solution-pre-bid-assessment": {
+      title: "Pre-Bid Assessment and Tender Workflow — Decide Whether to Bid First | Draftender",
+      description:
+        "Draftender's pre-bid assessment and tender workflow checks hard thresholds such as eligibility and the absolute bid deadline before reading the tender, building the requirement list, drafting the bid, running internal review, and delivering the final bid across seven confirmable stages.",
+    },
+    share: {
+      title: "Share card kit — Draftender social cards and captions",
+      description:
+        "Draftender share card kit: six social cards with 1080×1440 PNG, SVG source files, and ready-to-copy captions for team and partner use.",
+    },
   },
   nav: [
     { label: "Home", key: "home" },
@@ -80,7 +100,11 @@ export const contentEn: SiteContent = {
         links: [
           { label: "FAQ", key: "faq" },
           { label: "About", key: "about" },
+          { label: "AI Bid Writing", key: "solution-ai-bid-writing" },
+          { label: "Private Deployment", key: "solution-private-deployment" },
+          { label: "Pre-Bid Assessment & Tender Workflow", key: "solution-pre-bid-assessment" },
           { label: "Brand & UI Style Tile", key: "style-tile" },
+          { label: "Share Card Kit", href: "/share/" },
           { label: "llms.txt (machine-readable)", href: "/en/llms.txt" },
         ],
       },

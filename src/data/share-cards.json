@@ -1,0 +1,153 @@
+{
+  "cards": [
+    {
+      "id": "ai-bid-writing",
+      "fileName": "card-ai-bid-writing",
+      "num": "01",
+      "layout": "question",
+      "kicker": "AI 写标书 · AI BID WRITING",
+      "alt": "Draftender 朋友圈卡片 01：真项目来了，你敢把标书交给 AI 吗？→ 真能用，真敢用",
+      "headline": ["真项目来了，", "你敢把标书", "交给 AI 吗？"],
+      "accentLine": 2,
+      "answer": "→ 真能用，真敢用",
+      "body": ["AI 先出建议或草稿，人确认后才进入正式内容。", "关键事实可溯源，每一步可核对。"],
+      "cells": [
+        { "num": "01", "title": "读招标", "desc": "逐条解读，原文出处可点回" },
+        { "num": "02", "title": "写标书", "desc": "分章内容块，来源可查" },
+        { "num": "03", "title": "再确认", "desc": "AI 建议或草稿，人确认后生效" }
+      ],
+      "note": "私有化部署 · 数据不出外网 · 已正式发布、现已可用",
+      "copy": "真项目来了，你敢把标书交给 AI 吗？\n\nDraftender 的答案是：真能用，真敢用。\n\nAI 先读招标文件、拆出要求清单、搭响应大纲、分章出草稿；关键事实可溯源，每一步由人确认后才进入正式内容。\n\n私有化部署，数据不出外网。Draftender 已正式发布、现已可用。\n了解：https://draftender.com\n联系：hello@draftender.com"
+    },
+    {
+      "id": "private-deployment",
+      "fileName": "card-private-deployment",
+      "num": "02",
+      "layout": "private",
+      "kicker": "私有化部署 · PRIVATE DEPLOYMENT",
+      "alt": "Draftender 朋友圈卡片 02：私有化部署，数据不出外网",
+      "headline": ["私有化部署", "数据不出外网"],
+      "accentLine": 1,
+      "subline": "ON-PREMISE · YOUR DATA NEVER LEAVES YOUR NETWORK",
+      "rows": [
+        "部署在企业自己的服务器或内网",
+        "招标文件与企业资料无需上传到外部在线工具",
+        "资质 / 财务 / 人员 / 业绩 / 报价 / 合同留在自己手里",
+        "七阶段人机协同工作台在企业自有环境运行"
+      ],
+      "note": "Draftender 已正式发布、现已可用 · 七阶段工作流持续迭代中（in active development）",
+      "copy": "私有化部署，数据不出外网。\n\nDraftender 部署在企业自己的服务器或内网环境，写标书阶段涉及的资质、财务、人员、业绩、报价、合同等核心资料留在自己手里，不需要上传到外部在线工具。\n\nAI 招投标响应工作台以七阶段人机协同推进：AI 先出建议或草稿，人确认后生效。\n\nDraftender 已正式发布、现已可用。\n了解：https://draftender.com\n联系：hello@draftender.com"
+    },
+    {
+      "id": "tender-task-breakdown",
+      "fileName": "card-tender-task-breakdown",
+      "num": "03",
+      "layout": "breakdown",
+      "sample": true,
+      "kicker": "招标文件解读 · TENDER ANALYSIS",
+      "alt": "Draftender 朋友圈卡片 03：把一份招标文件拆成可核对的任务（示例数据）",
+      "headline": ["把一份招标文件", "拆成可核对的任务"],
+      "stats": [
+        { "value": "144", "unit": "页", "label": "招标文件" },
+        { "value": "7", "unit": "条", "label": "解读项" },
+        { "value": "12", "unit": "条", "label": "要求" }
+      ],
+      "tasks": [
+        { "num": "01", "title": "拆要求", "desc": "每条要求挂原文出处（条款 / 页码），可搜索、筛选与分类" },
+        { "num": "02", "title": "判满足", "desc": "逐项评估，确认应标结论" },
+        { "num": "03", "title": "搭大纲", "desc": "必答项、评标因素、章节与格式文件建立覆盖" },
+        { "num": "04", "title": "写内容", "desc": "内容块带撰写者、置信度、完整度与来源" }
+      ],
+      "note": "示例数据仅用于说明流程，非真实项目。",
+      "copy": "把一份招标文件拆成可核对的任务，而不是直接让 AI 生成一整篇。\n\nDraftender 先逐条解读招标文件，把评分办法与要求拆成带原文出处的清单；再确认要求清单和应标结论，搭响应大纲，然后按章写带来源的内容块。\n\n（卡片数字为示例数据，仅用于说明流程。）\n\n私有化部署，数据不出外网。Draftender 已正式发布、现已可用。\n了解：https://draftender.com\n联系：hello@draftender.com"
+    },
+    {
+      "id": "seven-stage-workflow",
+      "fileName": "card-seven-stage-workflow",
+      "num": "04",
+      "layout": "stages",
+      "sample": true,
+      "kicker": "投标工作流 · SEVEN-STAGE WORKFLOW",
+      "alt": "Draftender 朋友圈卡片 04：七阶段人机协同工作台（示例数据）",
+      "headline": ["七阶段人机协同", "工作台"],
+      "flow": "读 → 评 → 写 → 审 → 交",
+      "stages": [
+        { "num": "01", "name": "项目建档", "out": "项目总览 + 招标文件" },
+        { "num": "02", "name": "投前评估", "out": "门槛检查单 + 评估结果" },
+        { "num": "03", "name": "招标解读", "out": "要求清单（挂原文出处）" },
+        { "num": "04", "name": "响应大纲", "out": "分册 / 章 / 节与覆盖关系" },
+        { "num": "05", "name": "标书编制", "out": "带来源的章节内容块" },
+        { "num": "06", "name": "内部评审", "out": "可定位的问题清单" },
+        { "num": "07", "name": "定稿交付", "out": "定稿 Word / PDF + 签章位置清单" }
+      ],
+      "note": "流程示意 · 示例数据 · 七阶段工作流持续迭代中（in active development）",
+      "copy": "七阶段人机协同：不是让 AI 一次性生成整本标书，而是把一次投标响应拆成可确认的阶段。\n\n项目建档 → 投前评估 → 招标解读 → 响应大纲 → 标书编制 → 内部评审 → 定稿交付。\n\nAI 产出默认是建议或草稿，人确认后才进入正式内容；阶段推进只提醒、不硬拦。\n\n（流程示意与示例数据，具体当前可用能力以实际产品为准。）\nDraftender 已正式发布、现已可用，私有化部署，数据不出外网。\n了解：https://draftender.com\n联系：hello@draftender.com"
+    },
+    {
+      "id": "pre-bid-assessment",
+      "fileName": "card-pre-bid-assessment",
+      "num": "05",
+      "layout": "assessment",
+      "kicker": "投前评估 · PRE-BID ASSESSMENT",
+      "alt": "Draftender 朋友圈卡片 05：先判断能不能投，再读要求写标书",
+      "headline": ["先判断能不能投，", "再读要求写标书"],
+      "gates": [
+        { "tag": "硬门槛 01", "title": "资格准入", "desc": "结合项目建档、招标文件与选定的标准答案库研判" },
+        { "tag": "硬门槛 02", "title": "绝对投标截止", "desc": "把投标截止时间作为硬门槛先摆出来" }
+      ],
+      "resultTitle": "门槛检查单 + 评估结果",
+      "resultDesc": "结论由门槛判定派生 · 可改判 / 补资料 / 重新判定",
+      "points": [
+        "评估结果不阻断后续招标解读：即使「不建议投」，也可手动进入。",
+        "是否投标的最终决定仍由人负责。"
+      ],
+      "flow": ["读", "评", "写", "审", "交"],
+      "note": "Draftender 已正式发布、现已可用 · 私有化部署，数据不出外网",
+      "copy": "先判断能不能投，再读要求写标书。\n\nDraftender 的投前评估先把两类硬门槛摆出来：资格准入与绝对投标截止时间，并输出门槛检查单与评估结果。评估结果不阻断后续招标解读，即使结论为「不建议投」也可以继续；最终是否投标由人负责。\n\n接下来按七阶段推进：招标解读、响应大纲、标书编制、内部评审与定稿交付。\n\nDraftender 已正式发布、现已可用，私有化部署，数据不出外网。\n了解：https://draftender.com\n联系：hello@draftender.com"
+    },
+    {
+      "id": "common-misconceptions",
+      "fileName": "card-common-misconceptions",
+      "num": "06",
+      "layout": "compare",
+      "kicker": "常见误区 · QUICK CLARITY",
+      "alt": "Draftender 朋友圈卡片 06：招标文件与投标文件的区别，通用 AI 写作与 Draftender 的对比",
+      "headline": ["两个容易混淆的地方"],
+      "sections": [
+        {
+          "title": "01 · 招标文件 ≠ 投标文件",
+          "cols": [
+            {
+              "label": "招标文件 · 招标方发出",
+              "title": "要求与规则",
+              "body": "写明资格准入、评标办法、技术参数、格式文件与投标截止时间等要求。"
+            },
+            {
+              "label": "投标文件 · 投标方编制",
+              "title": "逐条响应",
+              "body": "按招标文件要求编制的响应文件，对应要求清单、评分因素与规定格式。"
+            }
+          ]
+        },
+        {
+          "title": "02 · 通用 AI 写作 ≠ Draftender",
+          "cols": [
+            {
+              "label": "通用 AI 写作",
+              "title": "从提示词生成文字",
+              "body": "常从一段提示词出发生成内容，出处、结构与核对往往需要另行整理。"
+            },
+            {
+              "label": "Draftender",
+              "title": "围绕一份招标文件",
+              "body": "要求清单、响应大纲、内容块、来源、内部评审与定稿导出连在一起；AI 先出建议或草稿，人确认后生效。"
+            }
+          ]
+        }
+      ],
+      "summary": "关键不在“生成文字”，而在：每条要求有覆盖、每个事实可溯源、每一步由人确认。",
+      "note": "Draftender 已正式发布、现已可用 · 私有化部署，数据不出外网",
+      "copy": "两个容易混淆的地方：\n\n① 招标文件 ≠ 投标文件\n招标文件由招标方发出，写明资格、评标办法、技术参数、格式与截止时间等要求；投标文件是投标方按招标文件要求编制的响应文件。\n\n② 通用 AI 写作 ≠ Draftender\n通用 AI 写作常从一段提示词生成文字；Draftender 围绕一份招标文件，把要求清单、响应大纲、内容块、来源、内部评审与定稿导出连在一起，AI 先出建议或草稿，人确认后生效。\n\n私有化部署，数据不出外网。Draftender 已正式发布、现已可用。\n了解：https://draftender.com\n联系：hello@draftender.com"
+    }
+  ]
+}
