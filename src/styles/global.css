@@ -3393,3 +3393,13 @@ p {
     max-height: 320px;
   }
 }
+
+/* English headline is longer than the Chinese line; keep both on two lines. */
+html[lang="en"] .home-title-b {
+  font-size: clamp(44px, 5.15vw, 74px);
+}
+@media (max-width: 640px) {
+  html[lang="en"] .home-title-b {
+    font-size: clamp(28px, 9vw, 44px);
+  }
+}

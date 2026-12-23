@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-**Draftender — on-premise AI tender-response workspace**: deployed in your own environment or intranet, with your data never leaving your network, turning a tender document into a submission-ready bid — every requirement covered, every fact traceable, every step confirmed by a person.
+**Draftender — on-premise AI tender-response workspace**: AI assesses the tender and drafts the bid. Deployed in your own environment or intranet, with your data never leaving your network, Draftender turns a tender document into a submission-ready bid — every requirement covered, every fact traceable, every step confirmed by a person.
 
 Official website: **[https://draftender.com/](https://draftender.com/)** (Chinese, default) · **[https://draftender.com/en/](https://draftender.com/en/)** (English)
 

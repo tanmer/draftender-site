@@ -21,6 +21,7 @@ export function buildHomeMarkdown(lang: Lang): string {
   lines.push(`> ${c.home.origin.exact}`, "");
   lines.push(`> ${isZh ? "中文版" : "English version"}: ${homeUrl} · ${isZh ? "完整文档索引" : "Full document index"}: ${site.url}${llmsPathFor(lang)}`, "");
   lines.push(`## ${isZh ? "一句话定义" : "Definition"}`, "");
+  lines.push(`**${stripHtml(c.home.hero.titleHtml.replace(/<br\s*\/?>/gi, isZh ? "" : " "))}**`, "");
   lines.push(stripHtml(c.home.hero.leadHtml), "");
   lines.push(`## ${isZh ? "私有化部署" : "On-premise deployment"}`, "");
   lines.push(
@@ -110,6 +111,7 @@ export function buildLlmsTxt(lang: Lang): string {
   );
   lines.push("");
   lines.push(`## ${isZh ? "一句话定义" : "Definition"}`, "");
+  lines.push(`**${stripHtml(c.home.hero.titleHtml.replace(/<br\s*\/?>/gi, isZh ? "" : " "))}**`, "");
   lines.push(stripHtml(c.home.hero.leadHtml), "");
   lines.push(`## ${isZh ? "产品事实" : "Product facts"}`, "");
   lines.push(
@@ -182,7 +184,7 @@ export function buildLlmsTxt(lang: Lang): string {
       : "When product status, contact details, or page content changes, update this file, index.md, and the matching HTML together. Do not add unverified features, customers, price figures, or release dates.",
     "",
   );
-  lines.push(`${isZh ? "最后更新" : "Last updated"}: 2026-12-21`, "");
+  lines.push(`${isZh ? "最后更新" : "Last updated"}: 2026-12-23`, "");
 
   return lines.join("\n");
 }

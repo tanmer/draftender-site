@@ -182,7 +182,7 @@ const zh: StyleTileCopy = {
       { label: "排版基调", value: "大标题字距 -0.055em、行高 0.98；表单标签 9–10px 大写 / 等宽；中文正文 15px / 行高 1.75；重点用整块色底而不是堆叠加粗。" },
     ],
     rows: [
-      { label: "Display · 黑体 90/0.98 · 800", sample: "读懂招标文件，起草投标书。", className: "style-type-display" },
+      { label: "Display · 黑体 90/0.98 · 800", sample: "AI 研判招标需求，智能起草投标书。", className: "style-type-display" },
       { label: "H2 · 黑体 40/1.08 · 800", sample: "从招标文件到可提交的投标书", className: "style-type-h2" },
       { label: "H3 · 18/1.35 · 800", sample: "要求清单 · 42 条 · 已确认 18", className: "style-type-h3" },
       { label: "Lead · UI 15/1.75", sample: "Draftender 是私有化部署的 AI 招投标响应工作台：把一份招标文件推进为可提交的投标书，数据不出外网，每一步都由人确认。", className: "style-type-lead" },
@@ -378,7 +378,7 @@ const en: StyleTileCopy = {
       { label: "Typographic tone", value: "Display tracking -0.055em, line-height 0.98; form labels 9–10px uppercase / mono; Chinese body 15px / line-height 1.75; emphasis uses solid color blocks rather than stacked bold." },
     ],
     rows: [
-      { label: "Display · 90/0.98 · 800", sample: "Read the tender. Draft the bid.", className: "style-type-display" },
+      { label: "Display · 90/0.98 · 800", sample: "AI assesses the tender. Drafts the bid.", className: "style-type-display" },
       { label: "H2 · 40/1.08 · 800", sample: "From tender document to a submission-ready bid", className: "style-type-h2" },
       { label: "H3 · 18/1.35 · 800", sample: "Requirement list · 42 items · 18 confirmed", className: "style-type-h3" },
       { label: "Lead · UI 15/1.75", sample: "Draftender is an on-premise AI tender-response workspace: it turns a tender document into a submission-ready bid, your data never leaves your network, and every step is confirmed by a person.", className: "style-type-lead" },

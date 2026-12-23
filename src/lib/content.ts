@@ -8,5 +8,9 @@ export function getContent(lang: Lang): SiteContent {
 }
 
 export function stripHtml(input: string): string {
-  return input.replace(/<[^>]+>/g, "");
+  return input
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }

@@ -12,7 +12,7 @@ export const contentEn: SiteContent = {
     home: {
       title: "Draftender — On-premise AI tender-response workspace | Your data never leaves your network",
       description:
-        "Draftender is an on-premise AI tender-response workspace deployed in your own environment or intranet, so your data never leaves your network. It turns a tender document into a submission-ready bid — every requirement covered, every fact traceable, every step confirmed by a person. Officially launched — Draftender is now available.",
+        "Draftender is an on-premise AI tender-response workspace deployed in your own environment or intranet, so your data never leaves your network. AI assesses the tender and drafts the bid — turning a tender document into a submission-ready bid, every requirement covered, every fact traceable, every step confirmed by a person. Officially launched — Draftender is now available.",
     },
     product: {
       title: "Product — On-premise, seven-stage human-in-the-loop workflow | Draftender",
@@ -137,7 +137,7 @@ export const contentEn: SiteContent = {
   home: {
     hero: {
       kicker: "On-premise deployment · Your data never leaves your network",
-      titleHtml: "Read the tender.<br>Draft <span class=\"hl-box\">the bid</span>.",
+      titleHtml: "<span class=\"hl-box\">AI</span> assesses the tender.<br>Drafts <span class=\"hl-box\">the bid</span>.",
       leadHtml:
         "Draftender is an on-premise AI tender-response workspace deployed in your own environment or intranet, so your data never leaves your network. It turns a tender document into a submission-ready bid — every requirement covered, every fact traceable, every step confirmed by a person. <strong>Draftender is now available</strong>; contact us by email to purchase or ask about getting started.",
       primaryLabel: "Email the team",

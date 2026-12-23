@@ -12,7 +12,7 @@ export const contentZh: SiteContent = {
     home: {
       title: "Draftender — 私有化部署的 AI 招投标响应工作台｜数据不出外网",
       description:
-        "Draftender 是私有化部署的 AI 招投标响应工作台：部署在企业自己的服务器与内网，数据不出外网，把一份招标文件推进为可提交的投标书，每条要求有覆盖、每个事实可溯源、每一步由人确认。Draftender 已正式发布、现已可用，欢迎联系我们购买。",
+        "Draftender 是私有化部署的 AI 招投标响应工作台：AI 研判招标需求，智能起草投标书，把一份招标文件推进为可提交的投标书，每条要求有覆盖、每个事实可溯源、每一步由人确认。数据不出外网，已正式发布、现已可用，欢迎联系我们购买。",
     },
     product: {
       title: "产品介绍 — 私有化部署的七阶段人机协同｜Draftender",
@@ -137,7 +137,7 @@ export const contentZh: SiteContent = {
   home: {
     hero: {
       kicker: "私有化部署 · 数据不出外网",
-      titleHtml: "读懂招标文件，<br>起草<span class=\"hl-box\">投标书</span>。",
+      titleHtml: "<span class=\"hl-box\">AI</span> 研判招标需求，<br>智能起草<span class=\"hl-box\">投标书</span>。",
       leadHtml:
         "Draftender 是一款私有化部署的 AI 招投标响应工作台：部署在企业自己的服务器与内网，数据不出外网，把一份招标文件推进为可提交的投标书——每一条要求都有覆盖，每一个事实都可溯源，每一步都由人确认。<strong>Draftender 已正式发布、现已可用</strong>，欢迎联系我们购买或咨询开通。",
       primaryLabel: "联系我们购买",

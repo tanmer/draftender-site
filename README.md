@@ -2,7 +2,7 @@
 
 中文 | [English](README.en.md)
 
-**Draftender — 私有化部署的 AI 招投标响应工作台**：部署在企业自己的服务器或内网，数据不出外网，把一份招标文件推进为可提交的投标书——每一条要求都有覆盖，每一个事实都可溯源，每一步都由人确认。
+**Draftender — 私有化部署的 AI 招投标响应工作台**：AI 研判招标需求，智能起草投标书。部署在企业自己的服务器或内网，数据不出外网，把一份招标文件推进为可提交的投标书——每一条要求都有覆盖，每一个事实都可溯源，每一步都由人确认。
 
 官方网站：**[https://draftender.com/](https://draftender.com/)**（中文主线，默认） · **[https://draftender.com/en/](https://draftender.com/en/)**（英文）
 
